@@ -108,12 +108,18 @@ graph TD
 - Internet connection (for initial pip dependencies & LLM API calls)
 
 ### Setup Instructions
-1. Open PowerShell or Command Prompt in the project directory:
-   ```powershell
-   cd "c:\Users\shaan\Downloads\New folder (2)"
+1. Clone the repository and enter it:
+   ```bash
+   git clone https://github.com/Shaaan2005/Multi-Agent-AI-Research-Assistant-for-Scientific-Paper-Analysis.git
+   cd Multi-Agent-AI-Research-Assistant-for-Scientific-Paper-Analysis
    ```
-2. Install dependencies:
-   ```powershell
+2. (Optional) Create and activate a virtual environment:
+   ```bash
+   python -m venv venv
+   source venv/bin/activate   # Windows: venv\Scripts\activate
+   ```
+3. Install dependencies:
+   ```bash
    pip install -r requirements.txt
    ```
 
@@ -132,9 +138,17 @@ The system will start the web application at:
 
 ---
 
-## 9. Midterm Evaluation Demo Guide
+### Running the Tests
+`test_pipeline.py` checks the pipeline end to end on the built-in LoRA paper: PDF ingestion, indexing and retrieval, intent routing, citation formatting, the empty-PDF and empty-query guards, and the response parser. It doesn't need an LLM API key.
+```bash
+python test_pipeline.py
+```
 
-For tomorrow's evaluation, follow this presentation flow:
+---
+
+## 9. Demo Walkthrough
+
+This is the flow used for the midterm project evaluation, and it's a good way to try the app:
 
 1. **Step 1: Set Up LLM Key**
    - In the left sidebar under **LLM Provider**, select **Groq (Recommended Free/Fast)** or **OpenAI**.
@@ -192,3 +206,17 @@ For tomorrow's evaluation, follow this presentation flow:
 - [ ] Multimodal extraction of figures, plots, and LaTeX equations
 - [ ] Fully autonomous arXiv / Semantic Scholar literature discovery agent
 - [ ] Export to formatted LaTeX and IEEE/ACM Word documents
+
+---
+
+## 11. Repository Contents
+
+| Path | What it is |
+| :--- | :--- |
+| `research_assistant.py` | The Streamlit app and all agents (run this) |
+| `test_pipeline.py` | End-to-end pipeline checks |
+| `requirements.txt` | Python dependencies |
+| `sample_lora_paper.pdf` | Built-in demo paper (LoRA) |
+| `report.tex`, `main.tex`, `references.bib`, `IEEEtran.cls`, `report_overleaf.zip` | Project report in IEEE format (LaTeX) |
+| `Multi Agent AI Research PPr MID*.pptx` | Midterm presentation slides |
+| `update_presentation.py`, `polish_all_slides.py`, `verify_presentation.py`, `fix_and_debug_presentation.py`, `check_overlaps.py`, `slides_detailed.json`, `test_tikz_syntax.py` | Scripts used to build and check the slides and report |
