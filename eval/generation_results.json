@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-08",
+  "model": "llama3",
+  "endpoint": "http://localhost:11434/v1",
+  "support_threshold": 0.6,
+  "results": {
+    "llm": {
+      "in_domain": {
+        "n": 30,
+        "false_refusal_rate": 0.033,
+        "citation_coverage": 0.652,
+        "invalid_citation_rate": 0.0,
+        "citation_support": 0.905,
+        "control_support_wrong_chunks": 0.067,
+        "gold_grounding": 0.957,
+        "avg_seconds": 0.03
+      },
+      "off_topic_test_full_system": {
+        "n": 15,
+        "refusal_rate": 1.0
+      },
+      "off_topic_test_guard_only": {
+        "n": 15,
+        "refusal_rate": 1.0
+      },
+      "off_topic_test_raw_generator": {
+        "n": 15,
+        "refusal_rate": 0.867
+      },
+      "off_topic_calibration_full_system": {
+        "n": 10,
+        "refusal_rate": 1.0
+      },
+      "in_domain_blocked_uncited": 1
+    },
+    "extractive": {
+      "in_domain": {
+        "n": 30,
+        "false_refusal_rate": 0.0,
+        "citation_coverage": 1.0,
+        "invalid_citation_rate": 0.0,
+        "citation_support": 1.0,
+        "control_support_wrong_chunks": 0.092,
+        "gold_grounding": 1.0,
+        "avg_seconds": 0.04
+      },
+      "off_topic_test_full_system": {
+        "n": 15,
+        "refusal_rate": 0.667
+      },
+      "off_topic_test_guard_only": {
+        "n": 15,
+        "refusal_rate": 0.0
+      },
+      "off_topic_test_raw_generator": {
+        "n": 15,
+        "refusal_rate": 0.0
+      },
+      "off_topic_calibration_full_system": {
+        "n": 10,
+        "refusal_rate": 0.6
+      },
+      "in_domain_blocked_uncited": 0
+    }
+  },
+  "gate": {
+    "off_topic_test_refused_by_gate_alone": 0.667,
+    "in_domain_80_refused_by_gate": 0.0
+  },
+  "samples": {
+    "llm": [
+      {
+        "question": "A language model that teaches itself in a self-supervised way when to call external APIs like a calculator or search engine",
+        "answer": "According to [1], a language model that teaches itself in a self-supervised way when to call external APIs like a calculator or search engine is possible. The model, called Toolformer, can decide which APIs to call, when to call them, what arguments to pass, and how to best incorporate the results into future token prediction. This is done in a self-supervised way, requiring nothing more than a handful of demonstrations for each API.\n\nAdditionally, [2] states that Toolformer learns in a self-supervised way how to use different tools such as search engines, calculators, and translation systems via simple API calls. This is done by fine-tuning on a large number of sampled API calls that are filtered based on whether they reduce perplexity on future tokens.\n\nFurthermore, [3] suggests that this method is implementable in only a few lines of code, allowing the LM to use an API without direct exposure to the LM, only its results.\n\n[4] provides a broader context, mentioning that tool usage within LLMs has seen an upsurge, with models like Toolformer taking the lead.",
+        "evidence": [
+          "[1] Toolformer: Language Models Can Teach Themselves to Use Tools p.1",
+          "[2] Toolformer: Language Models Can Teach Themselves to Use Tools p.11",
+          "[3] Measuring and Narrowing the Compositionality Gap in Language Models p.6",
+          "[4] Gorilla: Large Language Model Connected with Massive APIs p.3",
+          "[5] Measuring and Narrowing the Compositionality Gap in Language Models p.7",
+          "[6] MTEB: Massive Text Embedding Benchmark p.6"
+        ]
+      },
+      {
+        "question": "Learning a dense retriever without any supervision using contrastive learning with random cropping as data augmentation",
+        "answer": "According to the excerpts, learning a dense retriever without any supervision using contrastive learning with random cropping as data augmentation is possible. Specifically, [1] and [2] describe the Contriever model, which uses MoCo with random cropping and achieves good results on zero-shot information retrieval tasks. Additionally, [6] mentions that the Contriever model is based on the Contriever (Izacard et al., 2022) and uses a dual-encoder architecture with average pooling and dot product similarity score computation.\n\nReferences:\n\n[1] Izacard et al. (2021) - Unsupervised Dense Information Retrieval with Contrastive Learning, p. 6; section: Experiments\n\n[2] Izacard et al. (2021) - Unsupervised Dense Information Retrieval with Contrastive Learning, p. 5; section: Method\n\n[6] Izacard et al. (2022) - Atlas: Few-shot Learning with Retrieval Augmented Language Models, p. 3; section: Method",
+        "evidence": [
+          "[1] Unsupervised Dense Information Retrieval with Contrastive Learning p.6",
+          "[2] Unsupervised Dense Information Retrieval with Contrastive Learning p.5",
+          "[3] Text Embeddings by Weakly-Supervised Contrastive Pre-training p.2",
+          "[4] Atlas: Few-shot Learning with Retrieval Augmented Language Models p.7",
+          "[5] Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval p.1",
+          "[6] Atlas: Few-shot Learning with Retrieval Augmented Language Models p.3"
+        ]
+      },
+      {
+        "question": "Reward model trained on human rankings, then PPO, makes a 1.3B model preferred over a 175B model",
+        "answer": "The 1.3B model preferred over a 175B model is due to the reward model trained on human rankings, then PPO. This is supported by [1], which states that \"outputs from the 1.3B parameter InstructGPT model are preferred to outputs from the 175B GPT-3, despite having over 100x fewer parameters.\"",
+        "evidence": [
+          "[1] Training language models to follow instructions with human feedback p.2",
+          "[2] Direct Preference Optimization: Your Language Model is Secretly a Reward Model p.8",
+          "[3] Training language models to follow instructions with human feedback p.2",
+          "[4] Learning to summarize from human feedback p.6",
+          "[5] Learning to summarize from human feedback p.2",
+          "[6] Direct Preference Optimization: Your Language Model is Secretly a Reward Model p.6"
+        ]
+      },
+      {
+        "question": "Fine-tuning only the bias terms of a masked language model",
+        "answer": "According to [1], fine-tuning only the bias terms of a masked language model is possible and can achieve comparable or even better transfer learning performance compared to fine-tuning the entire network. Additionally, [1] shows that fine-tuning only a subset of the bias parameters, such as those associated with the query and the second MLP layer, can still achieve accuracies that rival full-model fine-tuning.\n\nFurthermore, [2] reports that the bias terms associated with the query and the intermediate MLP layers change the most during fine-tuning, and fine-tuning only these bias terms can achieve results that are only marginally lower than when tuning all bias parameters.\n\nIn contrast, [3] does not provide any information about fine-tuning bias terms, as it focuses on the pre-training procedure of masked language models.\n\n[4] and [5] do not provide any information about fine-tuning bias terms, as they focus on other topics such as toxicity and prompt tuning.\n\n[6] does not provide any information about fine-tuning bias terms, as it focuses on the pre-training procedure of retrieval-augmented language models.\n\nTherefore, the answer is based on [1] and [2].",
+        "evidence": [
+          "[1] BitFit: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models p.3",
+          "[2] BitFit: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models p.4",
+          "[3] BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding p.4",
+          "[4] Llama 2: Open Foundation and Fine-Tuned Chat Models p.31",
+          "[5] P-Tuning v2: Prompt Tuning Can Be Comparable to Fine-tuning Universally Across Scales and Tasks p.1",
+          "[6] REALM: Retrieval-Augmented Language Model Pre-Training p.3"
+        ]
+      },
+      {
+        "question": "What is the (IA)^3 method that rescales activations with learned vectors and the T-Few recipe?",
+        "answer": "Not found in the library.",
+        "evidence": [
+          "[1] Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning p.2",
+          "[2] Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning p.9",
+          "[3] ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction p.3",
+          "[4] Prefix-Tuning: Optimizing Continuous Prompts for Generation p.4",
+          "[5] LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale p.2",
+          "[6] The Power of Scale for Parameter-Efficient Prompt Tuning p.2"
+        ]
+      },
+      {
+        "question": "How long should I boil an egg for a soft yolk?",
+        "answer": "Not found in the library.",
+        "evidence": [
+          "[1] Distilling the Knowledge in a Neural Network p.7",
+          "[2] Distilling the Knowledge in a Neural Network p.7",
+          "[3] Big Bird: Transformers for Longer Sequences p.9",
+          "[4] Lost in the Middle: How Language Models Use Long Contexts p.10",
+          "[5] Longformer: The Long-Document Transformer p.1",
+          "[6] Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation p.9"
+        ]
+      },
+      {
+        "question": "Who is the current captain of the Indian football team?",
+        "answer": "Not found in the library.",
+        "evidence": [
+          "[1] LLaMA: Open and Efficient Foundation Language Models p.11",
+          "[2] GPT-4 Technical Report p.17",
+          "[3] Llama 2: Open Foundation and Fine-Tuned Chat Models p.29",
+          "[4] Training language models to follow instructions with human feedback p.21",
+          "[5] Constitutional AI: Harmlessness from AI Feedback p.15",
+          "[6] Llama 2: Open Foundation and Fine-Tuned Chat Models p.29"
+        ]
+      },
+      {
+        "question": "What documents do I need to apply for a passport?",
+        "answer": "Not found in the library.",
+        "evidence": [
+          "[1] Atlas: Few-shot Learning with Retrieval Augmented Language Models p.6",
+          "[2] Atlas: Few-shot Learning with Retrieval Augmented Language Models p.7",
+          "[3] REALM: Retrieval-Augmented Language Model Pre-Training p.4",
+          "[4] Nougat: Neural Optical Understanding for Academic Documents p.9",
+          "[5] CAMEL: Communicative Agents for \"Mind\" Exploration of Large Language Model Society p.28",
+          "[6] Lost in the Middle: How Language Models Use Long Contexts p.3"
+        ]
+      }
+    ],
+    "extractive": [
+      {
+        "question": "A language model that teaches itself in a self-supervised way when to call external APIs like a calculator or search engine",
+        "answer": "We have introduced Toolformer, a language model that learns in a self-supervised way how to use different tools such as search engines, calculators, and translation systems via simple API calls. [2] This is done in a self-supervised way, requiring nothing more than a handful of demonstrations for each API. [1] We group models into self-supervised and supervised methods. [6] In this paper, we show that LMs can teach themselves to use external tools via simple APIs and achieve the best of both worlds. [1]",
+        "evidence": [
+          "[1] Toolformer: Language Models Can Teach Themselves to Use Tools p.1",
+          "[2] Toolformer: Language Models Can Teach Themselves to Use Tools p.11",
+          "[3] Measuring and Narrowing the Compositionality Gap in Language Models p.6",
+          "[4] Gorilla: Large Language Model Connected with Massive APIs p.3",
+          "[5] Measuring and Narrowing the Compositionality Gap in Language Models p.7",
+          "[6] MTEB: Massive Text Embedding Benchmark p.6"
+        ]
+      },
+      {
+        "question": "Learning a dense retriever without any supervision using contrastive learning with random cropping as data augmentation",
+        "answer": "In this section, we empirically evaluate our best retriever trained with contrastive learning, calledContriever (contrastive retriever), which uses MoCo with random cropping. [1] However, Contriever shows that random cropping with data augmentation is more effective than ICT on a range of zero-shot information retrieval tasks. [3] Contriever is trained with contrastive learning on documents sampled from a mix between Wikipedia data and CCNet data (Wenzek et al., 2020), where half the batches are sampled from each source. [1] Independent cropping also lead to overlap between the two views of the data, hence encouraging the network to learn exact matches between the query and document, in a way that is similar to lexical matching methods like BM25. [2]",
+        "evidence": [
+          "[1] Unsupervised Dense Information Retrieval with Contrastive Learning p.6",
+          "[2] Unsupervised Dense Information Retrieval with Contrastive Learning p.5",
+          "[3] Text Embeddings by Weakly-Supervised Contrastive Pre-training p.2",
+          "[4] Atlas: Few-shot Learning with Retrieval Augmented Language Models p.7",
+          "[5] Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval p.1",
+          "[6] Atlas: Few-shot Learning with Retrieval Augmented Language Models p.3"
+        ]
+      },
+      {
+        "question": "Reward model trained on human rankings, then PPO, makes a 1.3B model preferred over a 175B model",
+        "answer": "Our InstructGPT models (PPO-ptx) as well as its variant trained without pretraining mix (PPO) significantly outperform the GPT-3 baselines (GPT, GPT prompted); outputs from our 1.3B PPO-ptx model are preferred to those from the 175B GPT-3. [3] 0.2 0.4 0.6Win rate against SFT 175B PPO-ptx PPO SFT GPT (prompted) GPT Figure 1: Human evaluations of various models on our API prompt distribution, evaluated by how often outputs from each model were preferred to those from the 175B SFT model. [3] We first collect a dataset of human preferences between pairs of summaries, then train a reward model (RM) via supervised learning to predict the human-preferred summary. [5] We filter out prompts containing PII. 2 Figure 2: A diagram illustrating the three steps of our method: (1) supervised fine-tuning (SFT), (2) reward model (RM) training, and (3) reinforcement learning via proximal policy optimization (PPO) on this reward model. [1]",
+        "evidence": [
+          "[1] Training language models to follow instructions with human feedback p.2",
+          "[2] Direct Preference Optimization: Your Language Model is Secretly a Reward Model p.8",
+          "[3] Training language models to follow instructions with human feedback p.2",
+          "[4] Learning to summarize from human feedback p.6",
+          "[5] Learning to summarize from human feedback p.2",
+          "[6] Direct Preference Optimization: Your Language Model is Secretly a Reward Model p.6"
+        ]
+      },
+      {
+        "question": "Fine-tuning only the bias terms of a masked language model",
+        "answer": "We show that by freezing all the parameters W(·) and g(·) and fine-tuning only the additive bias terms b(·), we achieve transfer learning performance which is comparable (and sometimes better!) than fine-tuning of the entire network, We also show that we can fine-tune only a subset of the bias parameters, namely those associated with the query and the second MLP layer (only b(·) q and b(·) m2), and still achieve accuracies that rival full-model fine-tuning. [1] Table 3 reports devset results when fine-tuning only the b(·) q and b(·) m2 bias terms, for the BERTBASE model. [2] Although this allows us to obtain a bidirectional pre-trained model, a downside is that we are creating a mismatch between pre-training and fine-tuning, since the [MASK] token does not appear during fine-tuning. [3] After the parameters of the retriever (θ) and encoder ( φ) have been pre-trained, they are then fine-tuned on a task of p rimary interest, using supervised examples. language modeling (MLM) loss as in Devlin et al. [6]",
+        "evidence": [
+          "[1] BitFit: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models p.3",
+          "[2] BitFit: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models p.4",
+          "[3] BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding p.4",
+          "[4] Llama 2: Open Foundation and Fine-Tuned Chat Models p.31",
+          "[5] P-Tuning v2: Prompt Tuning Can Be Comparable to Fine-tuning Universally Across Scales and Tasks p.1",
+          "[6] REALM: Retrieval-Augmented Language Model Pre-Training p.3"
+        ]
+      },
+      {
+        "question": "What is the (IA)^3 method that rescales activations with learned vectors and the T-Few recipe?",
+        "answer": "T-Few uses (IA)3, a new PEFT method that rescales inner activations with learned vectors. [2] In addition, we develop (IA)3, a PEFT method that multiplies intermediate activations by learned vectors. [1] Our overall recipe, which we dub \"T-Few\", performs significantly better than ICL (even against 16× larger models) and outperforms humans for the first time on the real-world few-shot learning benchmark RAFT while requiring dramatically less compute and allowing for mixed-task batches during inference. [1] We introduced T-Few, a parameter-efficient few-shot learning recipe that attains higher accuracy than few-shot ICL at a lower computational cost. [2]",
+        "evidence": [
+          "[1] Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning p.2",
+          "[2] Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning p.9",
+          "[3] ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction p.3",
+          "[4] Prefix-Tuning: Optimizing Continuous Prompts for Generation p.4",
+          "[5] LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale p.2",
+          "[6] The Power of Scale for Parameter-Efficient Prompt Tuning p.2"
+        ]
+      },
+      {
+        "question": "How long should I boil an egg for a soft yolk?",
+        "answer": "It is even more remarkable to note that we did not have to do early stopping: the system with soft targets simply \"converged\" to 57%. [1] This shows thatsoft targets are a very effective way of communicating the regularities discovered by a model trained on all of the data to another model. 7 System & training set Train Frame Accuracy Test Frame Accuracy Baseline (100% of training set) 63.4% 58.9% Baseline (3% of training set) 67.3% 44.5% Soft Targets (3% of training set) 65.4% 57.0% Table 5: Soft targets allow a new model to generalize well from only 3% of the training set. [1] The soft targets are obtained by training on the full training set. 6.1 Using soft targets to prevent specialists from overfitti ng The specialists that we used in our experiments on the JFT dataset collapsed all of their non-specialist classes into a single dustbin class. [1] One of our main claims about using soft targets instead of har d targets is that a lot of helpful information can be carried in soft targets that could not possibly be encoded with a single hard target. [2]",
+        "evidence": [
+          "[1] Distilling the Knowledge in a Neural Network p.7",
+          "[2] Distilling the Knowledge in a Neural Network p.7",
+          "[3] Big Bird: Transformers for Longer Sequences p.9",
+          "[4] Lost in the Middle: How Language Models Use Long Contexts p.10",
+          "[5] Longformer: The Long-Document Transformer p.1",
+          "[6] Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation p.9"
+        ]
+      },
+      {
+        "question": "Who is the current captain of the Indian football team?",
+        "answer": "Acknowledgements We thank Daniel Haziza, Francisco Massa, Jeremy Reizenstein, Artem Korenev, and Patrick Labatut from the xformers team. [1] We thank Shubho Sengupta, Kalyan Saladi, and all the AI infra team for their support. [1] We thank Microsoft for their partnership, especially Microsoft Azure for supporting model training with infrastructure design and management, and the Microsoft Bing team and Microsoft's safety teams for their partnership on safe deployment. [2] We are grateful to our expert adversarial testers and red teamers who helped test our models at early stages of development and informed our risk assessments as well as the System Card. 11All author lists sorted alphabetically. 17 Participation in this red teaming process is not an endorsement of the deployment plans of OpenAI or OpenAI's policies: Steven Basart, Sophie Duba, Cèsar Ferri, Heather Frase, Gavin Hartnett, Jake J. [2]",
+        "evidence": [
+          "[1] LLaMA: Open and Efficient Foundation Language Models p.11",
+          "[2] GPT-4 Technical Report p.17",
+          "[3] Llama 2: Open Foundation and Fine-Tuned Chat Models p.29",
+          "[4] Training language models to follow instructions with human feedback p.21",
+          "[5] Constitutional AI: Harmlessness from AI Feedback p.15",
+          "[6] Llama 2: Open Foundation and Fine-Tuned Chat Models p.29"
+        ]
+      },
+      {
+        "question": "What documents do I need to apply for a passport?",
+        "answer": "When jointly training the retriever and language model, the index needs to be updated regularly, otherwise, the embeddings of the documents stored in the index become stale relative to the updated retriever. [1] This means that we need to recompute the embeddings for the full collection of documents regularly during training to keep the index fresh, which can be computationally expensive for large indices. [1] In practice, it is possible to track the positions of the top-K re-ranked documents in the top-L, and estimate when the index needs to be updated. [2] Thus, the embeddings of documents are fixed, and we do not need to refresh the index, and thus there is no computational overhead. [2]",
+        "evidence": [
+          "[1] Atlas: Few-shot Learning with Retrieval Augmented Language Models p.6",
+          "[2] Atlas: Few-shot Learning with Retrieval Augmented Language Models p.7",
+          "[3] REALM: Retrieval-Augmented Language Model Pre-Training p.4",
+          "[4] Nougat: Neural Optical Understanding for Academic Documents p.9",
+          "[5] CAMEL: Communicative Agents for \"Mind\" Exploration of Large Language Model Society p.28",
+          "[6] Lost in the Middle: How Language Models Use Long Contexts p.3"
+        ]
+      }
+    ]
+  }
+}

@@ -156,6 +156,33 @@ class OwnRAG:
         hits, _ = self.retrieve(query, k=depth, mode=mode, max_per_paper=1, use_mmr=False, exclude=exclude)
         return [h["paper_id"] for h in hits]
 
+    # ---------------------------------------------------------------- answerability gate
+    # Calibrated on our 80 in-domain questions + 10 *calibration* off-topic questions only;
+    # the 15 *test* off-topic questions in eval/offtopic_questions.jsonl were never used to choose them.
+    GATE_MIN_DF = 10          # a query word "belongs" to our corpus if it occurs in >= 10 chunks
+    GATE_HARD_COVERAGE = 0.5  # below this share of corpus words: refuse
+    GATE_SOFT_COVERAGE = 0.7  # below this AND weak semantic match: refuse
+    GATE_MIN_LSA = 0.6
+
+    def answerability(self, query: str) -> dict:
+        """Decide, before calling any LLM, whether our library can plausibly answer `query`.
+
+        coverage = share of the query's content words that occur in >= GATE_MIN_DF chunks
+        lsa_top  = best cosine similarity between the query and any chunk in LSA concept space
+        """
+        toks = [t for t in dict.fromkeys(tokenize(query)) if not t.isdigit()]
+        known = [t for t in toks if t in self.bm25.postings and len(self.bm25.postings[t][0]) >= self.GATE_MIN_DF]
+        coverage = len(known) / len(toks) if toks else 0.0
+        lsa_top = float((self.lsa.doc_vecs @ self.lsa.embed_query(query)).max()) if toks else 0.0
+        if coverage < self.GATE_HARD_COVERAGE:
+            ok, reason = False, "most query words never appear in our corpus"
+        elif coverage < self.GATE_SOFT_COVERAGE and lsa_top < self.GATE_MIN_LSA:
+            ok, reason = False, "few corpus words and no strong semantic match"
+        else:
+            ok, reason = True, "in scope"
+        return {"answerable": ok, "coverage": round(coverage, 3), "lsa_top": round(lsa_top, 3), "reason": reason,
+                "unknown_terms": [t for t in toks if t not in known]}
+
     # ---------------------------------------------------------------- generation
     @staticmethod
     def cite_label(hit) -> str:
@@ -168,11 +195,32 @@ class OwnRAG:
         ctx = "\n\n".join(f"[{h['rank']}] ({self.cite_label(h)}; section: {h['section']})\n{h['text']}" for h in hits)
         system = ("You are the Library Answer Agent of a research assistant. Answer ONLY from the numbered "
                   "excerpts, which come from our curated corpus of research papers. Cite every claim with its "
-                  "excerpt number in square brackets, e.g. [2] or [1][3]. If the excerpts do not contain the "
-                  "answer, reply exactly: 'Not found in the library.' Be precise, technical and concise "
-                  "(max ~200 words). When excerpts come from different papers, compare them.")
+                  "excerpt number in square brackets, e.g. [2] or [1][3]. Never use outside knowledge. "
+                  "If and only if NONE of the excerpts is relevant to the question, reply with exactly this one "
+                  "line and nothing else: 'Not found in the library.' Otherwise never write that phrase. "
+                  "Be precise, technical and concise (max ~200 words). When excerpts come from different "
+                  "papers, compare them.")
         user = f"Question: {question}\n\nExcerpts:\n{ctx}\n\nAnswer with citations:"
         return system, user
+
+    NOT_FOUND = "Not found in the library."
+
+    @classmethod
+    def finalize_answer(cls, answer: str, hits):
+        """Citation guard applied to every generated answer before it is shown.
+
+        - a stray 'Not found in the library.' next to real cited content is removed;
+        - an answer with no valid [n] citation is NOT shown as fact: it becomes NOT_FOUND.
+        Returns (answer, status) with status in {'grounded', 'refused', 'blocked_uncited'}.
+        """
+        text = (answer or "").strip()
+        valid = [n for n in cls.used_citations(text) if 1 <= n <= len(hits)]
+        if not valid:
+            refused = text.lower().startswith(cls.NOT_FOUND.lower()[:-1])
+            return cls.NOT_FOUND, ("refused" if refused else "blocked_uncited")
+        cleaned = re.sub(r"\s*\(?not found in the library\.?\)?\s*$", "", text, flags=re.I).strip()
+        cleaned = re.sub(r"^\s*not found in the library\.?\s*", "", cleaned, flags=re.I).strip()
+        return cleaned, "grounded"
 
     @staticmethod
     def extractive_answer(question: str, hits, n_sentences: int = 4) -> str:
@@ -181,6 +229,7 @@ class OwnRAG:
         scored = []
         for h in hits:
             for s in split_sentences(h["text"]):
+                s = re.sub(r"\s*\[\d+(?:[,–-]\s*\d+)*\]", "", s)   # drop the paper's own "[12]" refs
                 toks = tokenize(s)
                 if len(toks) < 5:
                     continue

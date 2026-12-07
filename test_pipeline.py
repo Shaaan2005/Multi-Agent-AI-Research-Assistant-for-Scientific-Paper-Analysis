@@ -97,9 +97,18 @@ def run_tests():
         "analysis": {"research_problem": "Test Problem"},
         "orchestrator_logs": ["Log 1"]
     }
-    orch.save_cache(dummy_payload)
-    loaded = orch.load_cache()
-    assert loaded is not None and loaded["metadata"]["title"] == "Test Title", "Cache load failed!"
+    # Back up the user's real cache and restore it afterwards, so the test never leaves a fake paper behind
+    cache_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".paper_cache.json")
+    backup = open(cache_path, "rb").read() if os.path.exists(cache_path) else None
+    try:
+        orch.save_cache(dummy_payload)
+        loaded = orch.load_cache()
+        assert loaded is not None and loaded["metadata"]["title"] == "Test Title", "Cache load failed!"
+    finally:
+        if backup is not None:
+            open(cache_path, "wb").write(backup)
+        elif os.path.exists(cache_path):
+            os.remove(cache_path)
     print(" -> Success: Cache saved and reloaded from disk (.paper_cache.json)")
 
     # TEST 9: Empty Query Guard

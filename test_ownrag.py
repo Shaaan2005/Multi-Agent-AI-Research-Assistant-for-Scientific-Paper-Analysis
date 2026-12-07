@@ -5,6 +5,8 @@ Run:  python test_ownrag.py        (or: python -m pytest test_ownrag.py)
 import math
 import os
 import sys
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # Windows consoles default to cp1252
 
 import numpy as np
 
@@ -119,6 +121,28 @@ def test_full_pipeline_if_index_built():
     system, user = rag.build_prompt("What is LoRA?", hits)
     assert "[1]" in user and "Not found in the library" in system
     assert rag.used_citations("LoRA freezes weights [1] and adds matrices [3].") == [1, 3]
+
+
+def test_citation_guard():
+    from ownrag.pipeline import OwnRAG
+    hits = [{"text": "a"}, {"text": "b"}]
+    ans, st = OwnRAG.finalize_answer("LoRA freezes weights [1].\n\nNot found in the library.", hits)
+    assert st == "grounded" and ans == "LoRA freezes weights [1]."          # stray refusal line removed
+    assert OwnRAG.finalize_answer("Vaccines train immunity.", hits) == (OwnRAG.NOT_FOUND, "blocked_uncited")
+    assert OwnRAG.finalize_answer("It is shown in [7].", hits)[1] == "blocked_uncited"   # citation out of range
+    assert OwnRAG.finalize_answer("Not found in the library.", hits) == (OwnRAG.NOT_FOUND, "refused")
+
+
+def test_answerability_gate_if_index_built():
+    root = os.path.dirname(os.path.abspath(__file__))
+    if not os.path.exists(os.path.join(root, "data", "index", "bm25.json")):
+        return
+    from ownrag import get_shared
+    rag = get_shared()
+    for q in ("What is the recipe for chocolate cake?", "How do I knit a scarf for beginners?"):
+        assert not rag.answerability(q)["answerable"], q
+    for q in ("hallucination", "flash attention", "LoRA rank", "How does BM25 rank documents?"):
+        assert rag.answerability(q)["answerable"], q
 
 
 if __name__ == "__main__":

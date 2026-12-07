@@ -266,9 +266,36 @@ Fusion weights were fixed in advance, not tuned on these queries.
 
 Full table: [eval/RESULTS.md](eval/RESULTS.md) · chart: [eval/results_chart.png](eval/results_chart.png) ·
 per-question ranks: `eval/results.json`. Unit tests check our BM25 against the reference formula and our SVD
-against numpy: `python test_ownrag.py`.
+against numpy: `python test_ownrag.py`. Every app page is exercised headlessly (real buttons, no browser): `python test_app.py`.
 
-### 10.4 In the app
+### 10.4 Answer quality and safety
+Retrieval is only half of RAG, so we also test the answers. Two safety layers wrap the generator:
+
+1. **Answerability gate** (before any LLM call): refuses questions whose words mostly never occur in our corpus
+   and that have no strong semantic match. Thresholds were set on 80 in-domain + 10 *calibration* off-topic
+   questions; it is tested on 15 *different* off-topic questions.
+2. **Citation guard** (after generation): an answer without a valid `[n]` citation is never shown as fact.
+
+`python scripts/evaluate_generation.py` (local `llama3` via Ollama by default; any OpenAI-compatible API works):
+
+| Metric | LLM answers | Extractive answers |
+|---|---|---|
+| Citation coverage (sentences with a citation) | 65% | 100% |
+| Citation support (cited sentence backed by its chunk) | 90% | 100% |
+| ↳ control: same answers, citations pointed at wrong chunks | 7% | 9% |
+| Invalid citations (number points to no evidence) | 0% | 0% |
+| Cites a correct paper (questions with known answer) | 96% | 100% |
+| False refusals on in-domain questions | 3% | 0% |
+| Off-topic refused: generator alone (no safety layers) | 87% | 0% |
+| Off-topic refused: generator + citation guard | 100% | 0% |
+| Off-topic refused: full system (gate + generator + guard) | 100% | 67% |
+| Avg. LLM generation time per answer (local GPU) | 12.8 s | n/a (no LLM) |
+
+Answerability gate alone refuses 67% of off-topic test questions and 0% of all 80 in-domain questions.
+
+**What this shows:** the LLM on its own answered 2 of 15 off-topic questions from general knowledge, which is a hallucination risk. The citation guard blocks both, so the full system refuses 100% of unseen off-topic questions while wrongly refusing only 1 of 30 in-domain ones. 90% of cited LLM sentences are backed by the chunk they cite; when the same citations are pointed at wrong chunks, support drops to 7%, which shows the check is meaningful. Citation support is a lexical-overlap proxy (it cannot judge paraphrase or reasoning), so treat it as a lower bound. Details: [eval/GENERATION_RESULTS.md](eval/GENERATION_RESULTS.md).
+
+### 10.5 In the app
 - **📚 Research Library** (sidebar page): ask questions across the whole corpus; answers cite `[n]` evidence
   chunks with paper, page and section; shows a retrieval trace (per-retriever ranks, BM25 term contributions).
 - **🧪 RAG Lab** (sidebar page): architecture diagram, dataset card, evaluation results and a live side-by-side
@@ -319,7 +346,7 @@ against numpy: `python test_ownrag.py`.
 | `data/corpus/`, `data/index/` | Our dataset (papers + chunks) and the built indexes |
 | `eval/` | Evaluation questions, results table, chart |
 | `DATASET.md` | Dataset card |
-| `test_pipeline.py`, `test_ownrag.py` | End-to-end pipeline checks; OwnRAG unit tests |
+| `test_pipeline.py`, `test_ownrag.py`, `test_app.py` | Pipeline checks; OwnRAG unit tests; headless tests of every app page (Streamlit AppTest) |
 | `requirements.txt` | Python dependencies |
 | `sample_lora_paper.pdf` | Built-in demo paper (LoRA) |
 | `report.tex`, `main.tex`, `references.bib`, `IEEEtran.cls`, `report_overleaf.zip` | Project report in IEEE format (LaTeX) |

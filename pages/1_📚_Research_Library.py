@@ -38,10 +38,16 @@ def configure_llm():
 
 
 def highlight(text, query):
-    words = sorted({w for w in re.findall(r"[A-Za-z][A-Za-z0-9\-]{3,}", query)}, key=len, reverse=True)
-    for w in words[:12]:
-        text = re.sub(rf"(?i)\b({re.escape(w[:max(4, len(w) - 3)])}[a-z]*(?:-[a-z]+)*)", r"**\1**", text)
-    return text
+    """Bold every word in `text` that starts like a query word, in ONE pass (no nested ** markers)."""
+    stems = sorted({w[:max(4, len(w) - 3)].lower() for w in re.findall(r"[A-Za-z][A-Za-z0-9]{3,}", query)
+                    if w.lower() not in STOP_HL}, key=len, reverse=True)[:12]
+    if not stems:
+        return text
+    pattern = re.compile(r"(?i)\b((?:" + "|".join(map(re.escape, stems)) + r")[A-Za-z0-9]*)")
+    return pattern.sub(r"**\1**", text)
+
+
+STOP_HL = {"what", "which", "does", "with", "from", "that", "this", "have", "between", "about", "there", "their"}
 
 
 rag = load_rag()
@@ -65,8 +71,9 @@ with st.sidebar:
     st.header("🔎 Retrieval settings")
     mode_labels = {"bm25+lsa": "⭐ BM25 + LSA (best in our evaluation)", "hybrid": "BM25 + LSA + Dense",
                    "bm25": "BM25 only", "lsa": "LSA only", "dense": "Dense only", "bm25+dense": "BM25 + Dense"}
-    mode = st.selectbox("Retriever", rag.available_modes, format_func=mode_labels.get,
-                        help="BM25 + LSA scored best on both of our benchmarks; see the RAG Lab page.")
+    label_to_mode = {mode_labels[m]: m for m in rag.available_modes}
+    mode = label_to_mode[st.selectbox("Retriever", list(label_to_mode),
+                                      help="BM25 + LSA scored best on both of our benchmarks; see the RAG Lab page.")]
     top_k = st.slider("Evidence chunks (k)", 3, 10, 6)
     per_paper = st.slider("Max chunks per paper", 1, 4, 2)
     topics = sorted({p["topic"] for p in rag.papers.values()})
@@ -89,28 +96,46 @@ SAMPLES = [
 st.markdown("##### Try a question")
 cols = st.columns(3)
 for i, q in enumerate(SAMPLES):
-    if cols[i % 3].button(q, key=f"s{i}", use_container_width=True):
+    if cols[i % 3].button(q, key=f"s{i}", width="stretch"):
         st.session_state["lib_q"] = q
 
 question = st.text_input("Your question", key="lib_q",
                          placeholder="e.g. Which retrieval methods avoid needing labelled training data?")
 
-if question and len(question.split()) >= 2:
+if question and len(question.strip()) >= 2:
     paper_filter = {pid for pid, p in rag.papers.items() if p["topic"] in topic_sel} if topic_sel else None
     with st.spinner("Retrieving evidence…"):
+        gate = rag.answerability(question)
         hits, trace = rag.retrieve(question, k=top_k, mode=mode, max_per_paper=per_paper, paper_filter=paper_filter)
 
     if not hits:
         st.warning("No evidence found in the library for this question.")
         st.stop()
 
+    # Safety layer 1: answerability gate (no LLM call for questions our library cannot answer)
+    if not gate["answerable"]:
+        st.markdown("### 🧠 Answer")
+        with st.container(border=True):
+            st.markdown(f"**{rag.NOT_FOUND}**")
+        st.caption(f"🛡️ Answerability gate: {gate['reason']} (corpus-word coverage {gate['coverage']:.0%}, "
+                   f"best semantic match {gate['lsa_top']:.2f}; words outside our corpus: "
+                   f"{', '.join(gate['unknown_terms']) or 'none'}). Our library covers AI / NLP research papers.")
+        with st.expander("Closest passages anyway (for transparency)"):
+            for h in hits[:3]:
+                st.caption(f"[{h['rank']}] {h['paper']['title']} — p. {h['page_start']}")
+        st.stop()
+
     with st.spinner("Writing a grounded answer…" if model else "Extracting answer sentences…"):
-        answer = None
+        answer, status = None, "extractive"
         if model:
             system, user = rag.build_prompt(question, hits)
             out = ra.chat(system, user, temperature=0.1)
             if out and not out.startswith(("[AUTH_ERROR", "[LLM_ERROR")):
-                answer = out
+                # Safety layer 2: citation guard (uncited answers are never shown as fact)
+                answer, status = rag.finalize_answer(out, hits)
+                if status == "blocked_uncited":
+                    st.caption("🛡️ Citation guard: the generator answered without citing any evidence, "
+                               "so the answer was withheld.")
             else:
                 st.caption(f"LLM unavailable ({out[:80]}): showing extractive answer.")
         if answer is None:
@@ -155,5 +180,5 @@ with st.expander(f"🗂️ Browse the library ({len(rag.papers)} papers)"):
                         "Chunks": p["n_chunks"], "arXiv": p["url"]} for p in rag.papers.values()])
     if topic_sel:
         df = df[df.Topic.isin(topic_sel)]
-    st.dataframe(df.sort_values(["Topic", "Year"]), use_container_width=True, hide_index=True,
+    st.dataframe(df.sort_values(["Topic", "Year"]), width="stretch", hide_index=True,
                  column_config={"arXiv": st.column_config.LinkColumn("arXiv", display_text="open")})

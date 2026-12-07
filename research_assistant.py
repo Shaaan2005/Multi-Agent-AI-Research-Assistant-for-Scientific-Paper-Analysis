@@ -190,7 +190,7 @@ class VectorStore:
 
         if self.col:
             try:
-                ids = [c["id"] for c in chunk_list]
+                ids = [c.get("id", f"C{i}") for i, c in enumerate(chunk_list)]
                 docs = [c["text"] for c in chunk_list]
                 metas = [{"page": int(c.get("page", 1)), "section": str(c.get("section", "General"))} for c in chunk_list]
                 self.col.add(documents=docs, ids=ids, metadatas=metas)
@@ -351,6 +351,8 @@ class DocumentProcessingAgent:
         title_candidate = lines[0] if lines else filename.replace(".pdf", "")
         if len(title_candidate) > 120 and len(lines) > 1:
             title_candidate = lines[0][:100]
+        from ownrag.text import _SMALLCAPS_RE          # 'L OW-R ANK' (small-caps PDF artefact) -> 'LOW-RANK'
+        title_candidate = _SMALLCAPS_RE.sub(r"\1\2", title_candidate)
 
         abstract_match = re.search(r"(?i)abstract[:\s]*(.*?)(?=(?:\n\s*(?:1\.?|i\.?)\s*intro|\n\s*introduction|\Z))", first_page_text, re.S)
         abstract_text = abstract_match.group(1).strip() if abstract_match else (first_page_text[:500] + "...")
@@ -1432,7 +1434,7 @@ def main():
     with st.sidebar:
         st.header("⚙️ Agent & LLM Configuration")
         if st.session_state.paper_data is not None:
-            if st.button("🔄 Unload Paper / Clear Cache", use_container_width=True):
+            if st.button("🔄 Unload Paper / Clear Cache", width="stretch"):
                 st.session_state.paper_data = None
                 st.session_state.chat_history = []
                 st.session_state.orchestrator = ResearchOrchestrator()
@@ -1519,7 +1521,7 @@ def main():
             if api_key and not api_key.startswith("nvapi-"):
                 st.warning("⚠️ NVIDIA API keys usually start with 'nvapi-'.")
 
-        if st.button("🔌 Test API Connection", use_container_width=True):
+        if st.button("🔌 Test API Connection", width="stretch"):
             if not api_key and "Ollama" not in provider:
                 st.info("No API key entered. Running in Grounded Extractive Mode.")
             else:
@@ -1535,7 +1537,7 @@ def main():
         st.markdown("---")
         st.subheader("🎯 Demo Benchmark Paper")
         st.caption("Don't have a PDF ready? Load the included landmark paper:")
-        if st.button("📥 Load Built-in Demo Paper (LoRA)", use_container_width=True):
+        if st.button("📥 Load Built-in Demo Paper (LoRA)", width="stretch"):
             sample_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sample_lora_paper.pdf")
             if os.path.exists(sample_path):
                 st.session_state.demo_file_to_load = sample_path
@@ -1586,7 +1588,7 @@ def main():
     with col_up2:
         st.write("")
         st.write("")
-        analyze_btn = st.button("🚀 Process & Analyze Paper", type="primary", use_container_width=True)
+        analyze_btn = st.button("🚀 Process & Analyze Paper", type="primary", width="stretch")
 
     # Run Multi-Agent Ingestion Pipeline
     if analyze_btn:
@@ -1733,9 +1735,9 @@ def main():
             
             col_act1, col_act2, col_act3 = st.columns([2, 1, 1])
             with col_act1:
-                send_btn = st.button("Send Query ➔", type="primary", use_container_width=True)
+                send_btn = st.button("Send Query ➔", type="primary", width="stretch")
             with col_act2:
-                clear_btn = st.button("🗑️ Clear Chats", use_container_width=True)
+                clear_btn = st.button("🗑️ Clear Chats", width="stretch")
             with col_act3:
                 order_choice = st.selectbox("Order", ["Newest on Top", "Oldest on Top"], label_visibility="collapsed")
 
@@ -1796,9 +1798,9 @@ def main():
             st.markdown("---")
             st.subheader("Indexed Chunks Inspector")
             st.caption(f"Showing sample of the {meta.get('num_chunks', 0)} chunks stored in the vector database.")
-            for c in p_res["doc_data"]["chunks"][:6]:
-                st.markdown(f"**[{c['id']}] Page {c['page']} — Section: {c['section']}**")
-                st.text(c["text"][:250] + "...")
+            for ci, c in enumerate(p_res["doc_data"]["chunks"][:6]):
+                st.markdown(f"**[{c.get('id', f'C{ci}')}] Page {c.get('page', '?')} — Section: {c.get('section', 'Body')}**")
+                st.text(c.get("text", "")[:250] + "...")
 
         # TAB 5: Export Academic Report
         with tabs[4]:
@@ -1828,7 +1830,7 @@ def main():
                     data=md_doc,
                     file_name=f"{safe_title}_Report.md",
                     mime="text/markdown",
-                    use_container_width=True
+                    width="stretch"
                 )
             with d_col2:
                 st.download_button(
@@ -1836,7 +1838,7 @@ def main():
                     data=tex_doc,
                     file_name=f"{safe_title}_Report.tex",
                     mime="application/x-tex",
-                    use_container_width=True
+                    width="stretch"
                 )
             with d_col3:
                 st.download_button(
@@ -1844,7 +1846,7 @@ def main():
                     data=html_doc,
                     file_name=f"{safe_title}_Report.html",
                     mime="text/html",
-                    use_container_width=True
+                    width="stretch"
                 )
 
             st.info("💡 **Tip for Presentation PDF:** Download the **Printable HTML Report**, open it in your browser, and press `Ctrl + P` (or Cmd + P) $\\to$ **Save as PDF** to generate an executive-grade PDF document.")

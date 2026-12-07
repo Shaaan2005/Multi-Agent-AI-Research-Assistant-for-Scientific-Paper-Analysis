@@ -49,7 +49,7 @@ digraph G {
     ans [label="Answer with\\n[n] citations" fillcolor="#312e81"];
     q -> rrf [style=invis]; rrf -> cap -> prompt -> llm -> ans; }
   bm -> rrf; lsa -> rrf; den -> rrf; q -> bm [style=dashed]; q -> lsa [style=dashed]; q -> den [style=dashed];
-}""", use_container_width=True)
+}""", width="stretch")
     st.markdown("""
 | Component | What we implemented | Why |
 |---|---|---|
@@ -97,7 +97,7 @@ with tab_eval:
                                 "Recall@10": r["recall@10"], "MRR": r["mrr"], "nDCG@10": r["ndcg@10"],
                                 "ms / query": r["latency_ms"]} for r in res.values()])
             st.dataframe(df.style.highlight_max(subset=metric_cols, color="#312e81").format(precision=3),
-                         use_container_width=True, hide_index=True)
+                         width="stretch", hide_index=True)
 
         st.success("**Key finding:** fusing our own **BM25 + LSA** indexes is the best configuration on both benchmarks. "
                    "On the hard benchmark, our corpus-trained LSA beats the general-purpose pretrained neural encoder "
@@ -115,14 +115,20 @@ with tab_eval:
             results_table(R["mpa"]["results"])
         chart = os.path.join(ROOT, "eval", "results_chart.png")
         if os.path.exists(chart):
-            st.image(chart, use_container_width=True)
+            st.image(chart, width="stretch")
+        gen_md = os.path.join(ROOT, "eval", "GENERATION_RESULTS.md")
+        if os.path.exists(gen_md):
+            st.subheader("C. Answer quality: does the generator stick to the evidence?")
+            st.caption("Retrieval is only half of RAG. Here every answer is checked: is each cited sentence backed by "
+                       "the chunk it cites, and are off-topic questions refused? Each safety layer is measured separately.")
+            st.markdown(open(gen_md, encoding="utf-8").read().split("\n", 2)[2])
         with st.expander("Per-question results (rank of the first correct paper; 'miss' = not in top 100)"):
             pq = R["per_question_first_rank"]
             qs = {json.loads(l)["qid"]: json.loads(l)
                   for l in open(os.path.join(ROOT, "eval", "questions.jsonl"), encoding="utf-8")}
             rows = [{"Question": qs[q]["question"], **{m: (v if v else "miss") for m, v in ranks.items()}}
                     for q, ranks in pq.items() if q in qs]
-            st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
 
 with tab_live:
     q = st.text_input("Type a query to compare retrievers side by side",
