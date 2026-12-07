@@ -40,7 +40,15 @@ def ensure_packages():
         print("[setup] Optional vector database check...")
         open(marker, "w").write("tried")
 
-if not os.environ.get("RA_CHILD"):
+def _running_under_streamlit() -> bool:
+    """True when this file is being executed by `streamlit run` (locally or on a host)."""
+    try:
+        from streamlit import runtime
+        return runtime.exists()
+    except Exception:
+        return False
+
+if not os.environ.get("RA_CHILD") and not _running_under_streamlit():
     ensure_packages()
     if __name__ == "__main__":
         cred = os.path.expanduser("~/.streamlit/credentials.toml")
@@ -1452,12 +1460,23 @@ def main():
             </div>
             """, unsafe_allow_html=True)
 
-        api_key = st.text_input(
+        # A server-side key (Streamlit secrets or env var) is used only when the
+        # visitor leaves the field blank, and is never sent to the browser.
+        server_key = os.environ.get("LLM_API_KEY", "")
+        try:
+            server_key = st.secrets.get("LLM_API_KEY", server_key)
+        except Exception:
+            pass
+        user_key = st.text_input(
             "API Key",
             type="password",
-            value=os.environ.get("LLM_API_KEY", ""),
+            value="",
             help="Groq: console.groq.com/keys (free) | OpenAI: platform.openai.com | NVIDIA: build.nvidia.com | Leave blank for Extractive Mode"
         )
+        api_key = user_key
+        if not user_key and server_key and "Groq" in provider:
+            api_key = server_key
+            st.caption("🔑 Using the hosted demo key. Paste your own key to override it.")
         model_name = st.text_input("Model ID", value=presets[provider][1])
         CFG.update(
             base_url=presets[provider][0],
