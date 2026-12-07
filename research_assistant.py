@@ -104,7 +104,10 @@ def chat(system: str, user: str, temperature: float = 0.2, retries: int = 3) -> 
                     {"role": "user", "content": user}
                 ]
             )
-            return (r.choices[0].message.content or "").strip()
+            out = r.choices[0].message.content or ""
+            # Reasoning models may prepend a <think>...</think> block; keep only the answer.
+            out = re.sub(r"<think>.*?</think>", "", out, flags=re.S)
+            return out.strip()
         except Exception as e:
             last_err = e
             err_str = str(e).lower()
@@ -1423,7 +1426,7 @@ def main():
                 st.rerun()
         presets = {
             "⚡ Groq Cloud (Recommended Free/Fast)": ("https://api.groq.com/openai/v1", "llama-3.3-70b-versatile", "Groq"),
-            "🟢 NVIDIA NIM (Free Trial)": ("https://integrate.api.nvidia.com/v1", "nvidia/nemotron-3-super-120b-a12b", "NVIDIA"),
+            "🟢 NVIDIA NIM (Free Trial)": ("https://integrate.api.nvidia.com/v1", "nvidia/nemotron-3.5-super-vl-120b-a12b", "NVIDIA"),
             "✳️ OpenAI (GPT-4o Mini)": ("https://api.openai.com/v1", "gpt-4o-mini", "OpenAI"),
             "🦙 Ollama (Local Offline)": ("http://localhost:11434/v1", "llama3.1", "Ollama")
         }

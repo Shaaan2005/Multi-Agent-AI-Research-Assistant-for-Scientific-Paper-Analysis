@@ -94,7 +94,7 @@ graph TD
 - **Embeddings & Vector Search**: scikit-learn (`TfidfVectorizer`, Cosine Similarity) with optional `ChromaDB` integration
 - **LLM Integrations**: OpenAI-compatible client supporting:
   - **Groq** (`llama-3.3-70b-versatile`) — Recommended (ultra-fast, free tier)
-  - **NVIDIA NIM** (`nvidia/nemotron-3-super-120b-a12b`)
+  - **NVIDIA NIM** (`nvidia/nemotron-3.5-super-vl-120b-a12b`)
   - **OpenAI** (`gpt-4o-mini`)
   - **Ollama** (`llama3.1`) — 100% local offline execution
 - **Academic API Preview**: arXiv Atom XML API & Requests
