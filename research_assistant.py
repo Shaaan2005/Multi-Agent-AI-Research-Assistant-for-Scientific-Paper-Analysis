@@ -1142,17 +1142,8 @@ def generate_html_report(meta, summ, analysis, chat_history, options):
     return html
 
 # ============================ 6. STREAMLIT APPLICATION ==============================
-def main():
-    import streamlit as st
-    st.set_page_config(
-        page_title="Multi-Agent AI Research Assistant",
-        page_icon="🔬",
-        layout="wide",
-        initial_sidebar_state="expanded"
-    )
-
-    # ========================== CUSTOM CLASSY UI THEME ==========================
-    st.markdown("""
+# ============================ SHARED UI THEME ======================================
+APP_CSS = """
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
@@ -1365,11 +1356,37 @@ def main():
         margin-bottom: 10px !important;
     }
     </style>
+"""
+
+
+def get_library():
+    """The OwnRAG Research Library (loaded once per process, shared with the library pages)."""
+    from ownrag import get_shared
+    return get_shared()
+
+
+def apply_theme(st):
+    """Inject the app's dark glassmorphic theme (shared by the main page and the library pages)."""
+    st.markdown(APP_CSS, unsafe_allow_html=True)
+
+
+def main():
+    import streamlit as st
+    st.set_page_config(
+        page_title="Multi-Agent AI Research Assistant",
+        page_icon="🔬",
+        layout="wide",
+        initial_sidebar_state="expanded"
+    )
+
+    # ========================== CUSTOM CLASSY UI THEME ==========================
+    apply_theme(st)
+    st.markdown("""
 
     <div class="hero-container">
         <div class="hero-badge">⚡ AUTONOMOUS MULTI-AGENT ARCHITECTURE • IEEE RESEARCH PLATFORM</div>
         <h1 class="hero-title">Multi-Agent AI Research Assistant</h1>
-        <p class="hero-subtitle">Structural PDF ingestion, dual-engine hybrid retrieval (ChromaDB + TF-IDF), and provable page-level citation provenance for scientific literature analysis.</p>
+        <p class="hero-subtitle">Structural PDF ingestion, OwnRAG hybrid retrieval (BM25 + LSA + dense, built from scratch) over our own curated research library, and provable page-level citation provenance.</p>
     </div>
     """, unsafe_allow_html=True)
     with st.expander("ℹ️ Project Abstract & System Overview", expanded=False):
@@ -1486,6 +1503,8 @@ def main():
             api_key="ollama" if "Ollama" in provider else api_key,
             model=model_name
         )
+        # Share the chosen LLM with the Research Library / RAG Lab pages (server-side session only)
+        st.session_state["llm_cfg"] = dict(CFG)
 
         # Provider Key Format Warnings & Test
         if "Groq" in provider:
@@ -1638,7 +1657,7 @@ def main():
             "💬 Ask the Paper (Grounded RAG)",
             "🧩 Section Breakdown",
             "📑 Export Academic Report",
-            "🌐 Literature Discovery (End-Term)"
+            "🌐 Literature Discovery (OwnRAG Library + arXiv)"
         ])
 
         # TAB 1: Summary
@@ -1835,7 +1854,26 @@ def main():
 
         # TAB 6: Literature Discovery (End-term preview)
         with tabs[5]:
-            st.subheader("🌐 Related Literature Discovery (End-Term Preview)")
+            st.subheader("📚 Related papers in our Research Library (OwnRAG)")
+            st.caption("The Literature Discovery Agent uses this paper's summary as a query against our own curated corpus "
+                       "and ranks library papers by their best-matching passage (OwnRAG BM25 + LSA fusion).")
+            try:
+                lib = get_library()
+                probe = " ".join(filter(None, [meta.get("title", ""), str(summ.get("executive_summary", ""))[:600]]))
+                rel_hits, rel_trace = lib.retrieve(probe, k=6, max_per_paper=1, use_mmr=False)
+                for h in rel_hits:
+                    p = h["paper"]
+                    with st.expander(f"{h['rank']}. {p['title']} ({p['year']}) · {p['topic']}"):
+                        st.markdown(f"**Best-matching passage** (p. {h['page_start']}, {h['section']}):\n\n> {h['text'][:600]}…")
+                        st.markdown(f"[arXiv ↗]({p['url']})")
+                st.caption(f"Searched {len(lib.chunks):,} chunks from {len(lib.papers)} papers in {rel_trace['latency_ms']} ms. "
+                           "Open **📚 Research Library** in the sidebar to ask questions across the whole corpus.")
+            except Exception as ex:
+                st.info(f"Research Library index not available ({type(ex).__name__}). Build it with "
+                        "`python scripts/build_dataset.py` and `python scripts/build_index.py`.")
+
+            st.divider()
+            st.subheader("🌐 External Literature Discovery (arXiv)")
             st.caption("Autonomous search across arXiv to discover related works based on this paper's core topic.")
             search_query = st.text_input("Search external academic literature", value=meta.get("title", ""))
             if st.button("Search arXiv for Related Works"):

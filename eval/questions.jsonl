@@ -1,0 +1,80 @@
+{"qid": "q01", "type": "paraphrase", "question": "How can a frozen pretrained model be adapted by learning only a pair of small rank-decomposition matrices added to the attention weights?", "gold": ["2106.09685"]}
+{"qid": "q02", "type": "paraphrase", "question": "Which method fine-tunes a 65B model on a single 48GB GPU by backpropagating through a 4-bit quantized base model?", "gold": ["2305.14314"]}
+{"qid": "q03", "type": "keyword", "question": "What is the NF4 NormalFloat data type and double quantization?", "gold": ["2305.14314"]}
+{"qid": "q04", "type": "paraphrase", "question": "Prepending a sequence of trainable continuous vectors to every layer while keeping the language model frozen, for table-to-text generation", "gold": ["2101.00190"]}
+{"qid": "q05", "type": "paraphrase", "question": "Does learning a soft prompt in the input embedding become competitive with full model tuning as model size grows to billions of parameters?", "gold": ["2104.08691"]}
+{"qid": "q06", "type": "paraphrase", "question": "Inserting small bottleneck modules between transformer layers so that only a few parameters are trained per task on GLUE", "gold": ["1902.00751"]}
+{"qid": "q07", "type": "paraphrase", "question": "Fine-tuning only the bias terms of a masked language model", "gold": ["2106.10199"]}
+{"qid": "q08", "type": "paraphrase", "question": "Decomposing pretrained weights into magnitude and direction components and applying low-rank updates to the direction", "gold": ["2402.09353"]}
+{"qid": "q09", "type": "paraphrase", "question": "Allocating the rank budget adaptively across weight matrices using an SVD-based importance score", "gold": ["2303.10512"]}
+{"qid": "q10", "type": "keyword", "question": "What is the (IA)^3 method that rescales activations with learned vectors and the T-Few recipe?", "gold": ["2205.05638"]}
+{"qid": "q11", "type": "paraphrase", "question": "Combining a seq2seq generator with a dense Wikipedia retriever as latent documents, marginalizing over retrieved passages per token or per sequence", "gold": ["2005.11401"]}
+{"qid": "q12", "type": "paraphrase", "question": "Training a dual BERT encoder for questions and passages with in-batch negatives to beat BM25 on open-domain QA", "gold": ["2004.04906"]}
+{"qid": "q13", "type": "paraphrase", "question": "Pre-training a masked language model jointly with a latent knowledge retriever, backpropagating through retrieval over millions of documents", "gold": ["2002.08909"]}
+{"qid": "q14", "type": "paraphrase", "question": "Chunked cross-attention to neighbours retrieved from a 2 trillion token database lets a smaller model match much larger ones", "gold": ["2112.04426"]}
+{"qid": "q15", "type": "paraphrase", "question": "Encoding each retrieved passage independently and letting the decoder attend over all of them jointly (Fusion-in-Decoder)", "gold": ["2007.01282"]}
+{"qid": "q16", "type": "paraphrase", "question": "Late interaction: storing per-token contextual embeddings of documents and scoring with a sum of maximum similarities", "gold": ["2004.12832", "2112.01488"]}
+{"qid": "q17", "type": "paraphrase", "question": "Residual compression and denoised supervision to shrink the storage footprint of multi-vector late-interaction retrievers", "gold": ["2112.01488"]}
+{"qid": "q18", "type": "paraphrase", "question": "A model that decides when to retrieve and critiques its own generations using special reflection tokens", "gold": ["2310.11511"]}
+{"qid": "q19", "type": "paraphrase", "question": "Generating a hypothetical answer document with an instruction-following LLM and embedding it to search, without relevance labels", "gold": ["2212.10496"]}
+{"qid": "q20", "type": "paraphrase", "question": "Learning a dense retriever without any supervision using contrastive learning with random cropping as data augmentation", "gold": ["2112.09118"]}
+{"qid": "q21", "type": "paraphrase", "question": "Siamese and triplet network structure to derive semantically meaningful sentence embeddings comparable with cosine similarity, much faster than cross-encoding", "gold": ["1908.10084"]}
+{"qid": "q22", "type": "paraphrase", "question": "A heterogeneous zero-shot benchmark showing BM25 is a robust baseline across many retrieval tasks and domains", "gold": ["2104.08663"]}
+{"qid": "q23", "type": "paraphrase", "question": "Performance drops when the relevant information is placed in the middle of a long input context rather than at the beginning or end", "gold": ["2307.03172"]}
+{"qid": "q24", "type": "paraphrase", "question": "Recursively clustering and summarizing text chunks into a tree so retrieval can happen at different levels of abstraction", "gold": ["2401.18059"]}
+{"qid": "q25", "type": "paraphrase", "question": "A lightweight retrieval evaluator that triggers web search when retrieved documents are judged incorrect", "gold": ["2401.15884"]}
+{"qid": "q26", "type": "paraphrase", "question": "Simply prepending retrieved documents to the input of an unmodified, frozen language model without further training", "gold": ["2302.00083", "2301.12652"]}
+{"qid": "q27", "type": "paraphrase", "question": "Using propositions, atomic self-contained facts, as the retrieval unit instead of passages or sentences", "gold": ["2312.06648"]}
+{"qid": "q28", "type": "paraphrase", "question": "Text embeddings trained with weakly-supervised contrastive pre-training on a large curated set of text pairs (CCPairs)", "gold": ["2212.03533"]}
+{"qid": "q29", "type": "paraphrase", "question": "Overview of naive, advanced and modular RAG paradigms and their evaluation", "gold": ["2312.10997"]}
+{"qid": "q30", "type": "paraphrase", "question": "Reference-free metrics for faithfulness, answer relevance and context relevance of retrieval-augmented pipelines", "gold": ["2309.15217"]}
+{"qid": "q31", "type": "paraphrase", "question": "Building an entity knowledge graph with community summaries to answer global sensemaking questions over a whole corpus", "gold": ["2404.16130"]}
+{"qid": "q32", "type": "paraphrase", "question": "Iteratively anticipating upcoming sentences and retrieving when the generated text contains low-confidence tokens", "gold": ["2305.06983"]}
+{"qid": "q33", "type": "paraphrase", "question": "Massive benchmark covering clustering, reranking, retrieval, STS and classification for embedding models", "gold": ["2210.07316"]}
+{"qid": "q34", "type": "paraphrase", "question": "Sparse lexical representations with term expansion learned from BERT's MLM head for first-stage ranking", "gold": ["2107.05720"]}
+{"qid": "q35", "type": "paraphrase", "question": "Selecting hard negatives for dense retrieval training from an asynchronously updated approximate nearest neighbour index", "gold": ["2007.00808"]}
+{"qid": "q36", "type": "paraphrase", "question": "Prompting with intermediate natural-language reasoning steps in few-shot exemplars improves arithmetic and commonsense reasoning", "gold": ["2201.11903"]}
+{"qid": "q37", "type": "paraphrase", "question": "Sampling diverse reasoning paths and taking a majority vote over final answers", "gold": ["2203.11171"]}
+{"qid": "q38", "type": "paraphrase", "question": "Adding 'Let's think step by step' to the prompt elicits reasoning without any examples", "gold": ["2205.11916"]}
+{"qid": "q39", "type": "paraphrase", "question": "Breaking a complex problem into a sequence of simpler subproblems solved in order to generalize to harder problems", "gold": ["2205.10625"]}
+{"qid": "q40", "type": "paraphrase", "question": "Exploring multiple reasoning branches with lookahead and backtracking via search, e.g. on the Game of 24", "gold": ["2305.10601"]}
+{"qid": "q41", "type": "paraphrase", "question": "Interleaving reasoning traces with actions such as Wikipedia API lookups in an agent loop", "gold": ["2210.03629"]}
+{"qid": "q42", "type": "paraphrase", "question": "A language model that teaches itself in a self-supervised way when to call external APIs like a calculator or search engine", "gold": ["2302.04761"]}
+{"qid": "q43", "type": "paraphrase", "question": "Agents that verbally reflect on task feedback and keep the reflections in an episodic memory buffer instead of updating weights", "gold": ["2303.11366"]}
+{"qid": "q44", "type": "paraphrase", "question": "Simulating believable human behaviour of 25 agents in a sandbox town with memory, reflection and planning", "gold": ["2304.03442"]}
+{"qid": "q45", "type": "paraphrase", "question": "A framework of conversable, customizable agents that solve tasks via multi-agent conversation", "gold": ["2308.08155"]}
+{"qid": "q46", "type": "paraphrase", "question": "Encoding standardized operating procedures into role-playing agents such as product manager, architect and engineer for software development", "gold": ["2308.00352"]}
+{"qid": "q47", "type": "paraphrase", "question": "Lifelong learning agent in Minecraft with an automatic curriculum and an ever-growing skill library of executable code", "gold": ["2305.16291"]}
+{"qid": "q48", "type": "paraphrase", "question": "Using an LLM as a controller that plans tasks and selects expert models from a machine learning community hub", "gold": ["2303.17580"]}
+{"qid": "q49", "type": "paraphrase", "question": "Inception prompting where two role-playing agents (AI user and AI assistant) cooperate autonomously", "gold": ["2303.17760"]}
+{"qid": "q50", "type": "paraphrase", "question": "Fine-tuning a model to write accurate API calls with retriever-aware training to reduce hallucinated API usage", "gold": ["2305.15334"]}
+{"qid": "q51", "type": "paraphrase", "question": "Reward model trained on human rankings, then PPO, makes a 1.3B model preferred over a 175B model", "gold": ["2203.02155"]}
+{"qid": "q52", "type": "paraphrase", "question": "Optimizing a policy on preferences with a simple classification loss, without fitting an explicit reward model or using reinforcement learning", "gold": ["2305.18290"]}
+{"qid": "q53", "type": "paraphrase", "question": "Training a harmless assistant using a list of principles and AI feedback instead of human labels for harmfulness", "gold": ["2212.08073"]}
+{"qid": "q54", "type": "paraphrase", "question": "Bootstrapping instruction-following data by having the model generate its own instructions, inputs and outputs then filtering them", "gold": ["2212.10560"]}
+{"qid": "q55", "type": "paraphrase", "question": "Using strong LLMs to grade chatbot answers and studying position, verbosity and self-enhancement biases of such judges", "gold": ["2306.05685"]}
+{"qid": "q56", "type": "paraphrase", "question": "Learning a reward from human comparisons of pairs of trajectory segments for Atari and robotics tasks", "gold": ["1706.03741"]}
+{"qid": "q57", "type": "paraphrase", "question": "Benchmark of questions crafted so that models imitating popular misconceptions answer falsely; larger models were less truthful", "gold": ["2109.07958"]}
+{"qid": "q58", "type": "paraphrase", "question": "Breaking a generated biography into atomic facts and computing the percentage supported by a knowledge source", "gold": ["2305.14251"]}
+{"qid": "q59", "type": "paraphrase", "question": "Detecting hallucinations by checking consistency between multiple sampled responses without access to an external database", "gold": ["2303.08896"]}
+{"qid": "q60", "type": "paraphrase", "question": "Tiling and recomputation to reduce reads and writes between GPU high-bandwidth memory and on-chip SRAM in exact attention", "gold": ["2205.14135"]}
+{"qid": "q61", "type": "paraphrase", "question": "Managing the key-value cache in non-contiguous blocks inspired by operating-system virtual memory paging to raise serving throughput", "gold": ["2309.06180"]}
+{"qid": "q62", "type": "paraphrase", "question": "One-shot post-training weight quantization to 3 or 4 bits using approximate second-order information", "gold": ["2210.17323"]}
+{"qid": "q63", "type": "paraphrase", "question": "Emergent large-magnitude outlier features and mixed-precision decomposition for 8-bit inference of 175B models", "gold": ["2208.07339"]}
+{"qid": "q64", "type": "paraphrase", "question": "Using a small draft model to propose several tokens that the large model verifies in parallel without changing the output distribution", "gold": ["2211.17192"]}
+{"qid": "q65", "type": "paraphrase", "question": "For a fixed compute budget model size and number of training tokens should be scaled equally; a 70B model trained on more data beats larger models", "gold": ["2203.15556"]}
+{"qid": "q66", "type": "paraphrase", "question": "Power-law relationships between loss and model size, dataset size and training compute", "gold": ["2001.08361"]}
+{"qid": "q67", "type": "paraphrase", "question": "A language model pretrained on a large scientific vocabulary of papers, with a custom wordpiece vocabulary built from Semantic Scholar text", "gold": ["1903.10676"]}
+{"qid": "q68", "type": "paraphrase", "question": "Document-level paper embeddings trained with citation-graph signals as a pretraining objective", "gold": ["2004.07180"]}
+{"qid": "q69", "type": "paraphrase", "question": "Question answering dataset where NLP practitioners asked questions from only reading the title and abstract, answered from the full paper", "gold": ["2105.03011"]}
+{"qid": "q70", "type": "paraphrase", "question": "Verifying scientific claims by retrieving abstracts that support or refute them, with rationale sentences", "gold": ["2004.14974"]}
+{"qid": "q71", "type": "paraphrase", "question": "Converting scanned scientific PDFs into markup, including math equations, with a visual transformer", "gold": ["2308.13418"]}
+{"qid": "q72", "type": "paraphrase", "question": "An agent that answers science questions by searching papers, gathering evidence and synthesizing cited answers", "gold": ["2312.07559"]}
+{"qid": "q73", "type": "paraphrase", "question": "Generating one-sentence summaries of papers, with a dataset built from author-written and peer-review-derived summaries", "gold": ["2004.15011"]}
+{"qid": "q74", "type": "paraphrase", "question": "Masking whole important sentences from a document and generating them as a pretraining objective for abstractive summarization", "gold": ["1912.08777"]}
+{"qid": "q75", "type": "paraphrase", "question": "Combining sliding-window local attention with task-specific global attention so attention scales linearly with sequence length", "gold": ["2004.05150", "2007.14062"]}
+{"qid": "q76", "type": "paraphrase", "question": "Replacing recurrence entirely with self-attention in an encoder-decoder for machine translation", "gold": ["1706.03762"]}
+{"qid": "q77", "type": "paraphrase", "question": "Selective state space model with input-dependent parameters and a hardware-aware parallel scan, without attention", "gold": ["2312.00752"]}
+{"qid": "q78", "type": "paraphrase", "question": "Encoding absolute position with a rotation matrix so that self-attention depends on relative position", "gold": ["2104.09864"]}
+{"qid": "q79", "type": "paraphrase", "question": "Biasing attention scores with a penalty proportional to query-key distance instead of positional embeddings, to extrapolate to longer inputs", "gold": ["2108.12409"]}
+{"qid": "q80", "type": "paraphrase", "question": "Partitioning optimizer states, gradients and parameters across data-parallel processes to remove memory redundancy", "gold": ["1910.02054"]}

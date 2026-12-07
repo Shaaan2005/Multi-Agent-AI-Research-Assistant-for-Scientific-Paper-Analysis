@@ -186,7 +186,98 @@ This is the flow used for the midterm project evaluation, and it's a good way to
 
 ---
 
-## 10. Scope Breakdown: Midterm vs. End-Term
+## 10. End-Term: OwnRAG, Our Own RAG Engine on Our Own Dataset
+
+For the end-term phase we replaced off-the-shelf retrieval with **OwnRAG**, a retrieval-augmented
+generation engine implemented from scratch (numpy only, no LangChain, LlamaIndex or vector-database
+library), running over a dataset we built ourselves.
+
+### 10.1 Our dataset: the AI Research Library
+A curated corpus of landmark papers in 8 areas (foundation models, parameter-efficient fine-tuning,
+retrieval & RAG, reasoning & agents, alignment, hallucination & evaluation, efficiency, scientific-document
+understanding). Every paper is verified against the arXiv API, downloaded, cleaned, split into
+sections and chunked with page provenance. Full details and statistics: **[DATASET.md](DATASET.md)**.
+
+```bash
+python scripts/build_dataset.py   # verify ids -> download PDFs -> extract -> clean -> chunk -> data/corpus/
+python scripts/build_index.py     # build BM25 + LSA + dense indexes            -> data/index/
+python scripts/evaluate.py        # retrieval evaluation                         -> eval/RESULTS.md
+```
+
+### 10.2 Architecture
+```text
+                 ┌─► BM25  (own inverted index, Okapi BM25)        ──┐
+ question ──────►├─► LSA   (own TF-IDF + randomized SVD, 192-d)      ├─► Reciprocal Rank Fusion ─► per-paper cap
+                 └─► Dense (bge-small embeddings, own exact index)  ──┘            │
+                                                                                   ▼
+             answer with [n] citations ◄── LLM / extractive fallback ◄── grounded prompt ◄── MMR diversity
+```
+
+| Module | Implemented by us |
+|---|---|
+| `ownrag/text.py` | PDF text cleaning, tokenizer + stop-words + light stemmer, section-heading detection (incl. small-caps), sentence-aware chunking with overlap and page provenance, reference stripping |
+| `ownrag/bm25.py` | Okapi BM25 inverted index with compressed on-disk postings and per-term score explanations |
+| `ownrag/lsa.py` | TF-IDF weighting and **randomized truncated SVD** (Halko et al.) for latent-semantic retrieval |
+| `ownrag/dense.py` | Exact cosine-similarity vector index over sentence embeddings |
+| `ownrag/pipeline.py` | Weighted Reciprocal Rank Fusion, per-paper capping, Maximal Marginal Relevance, grounded prompt with numbered citations, extractive no-LLM answers |
+
+The only pre-trained component is the open `BAAI/bge-small-en-v1.5` sentence encoder (run locally through
+ONNX). Everything works without it, with BM25 + LSA.
+
+### 10.3 Evaluation
+Two benchmarks built on our dataset: **(A)** 80 questions written by us, each labelled with the paper(s) that answer
+it, and **(B)** 400 Masked Passage Attribution queries (Inverse-Cloze-style; the source passage is hidden). We report
+paper-level Hit@k, Recall@10, MRR and nDCG@10 for each retriever and for the fused combinations (an ablation study):
+
+#### A. Hand-written questions (80)
+
+Natural-language questions written by us, each labelled with the paper(s) that answer it.
+
+| Retriever | Hit@1 | Hit@5 | Recall@10 | MRR | nDCG@10 | ms / query |
+|---|---|---|---|---|---|---|
+| BM25 (lexical) | 0.975 | **1.000** | **1.000** | 0.985 | 0.988 | 0.9 |
+| LSA (latent semantic) | 0.963 | **1.000** | **1.000** | 0.979 | 0.982 | 6.3 |
+| Dense (bge-small) | 0.887 | 0.988 | 0.988 | 0.935 | 0.944 | 6.8 |
+| OwnRAG default: BM25 + LSA (RRF) | **0.988** | **1.000** | **1.000** | **0.992** | **0.993** | 11.6 |
+| BM25 + Dense (RRF) | **0.988** | **1.000** | **1.000** | **0.992** | **0.993** | 13.0 |
+| BM25 + LSA + Dense (RRF) | 0.975 | **1.000** | **1.000** | 0.988 | 0.991 | 22.3 |
+
+#### B. Masked Passage Attribution (400 queries, seed 42)
+
+A sentence sampled from deep inside a paper (never the abstract); every chunk containing it is hidden,
+so the retriever must recognise the paper from its *other* passages (Inverse-Cloze-style).
+
+| Retriever | Hit@1 | Hit@5 | Recall@10 | MRR | nDCG@10 | ms / query |
+|---|---|---|---|---|---|---|
+| BM25 (lexical) | 0.675 | 0.845 | 0.902 | 0.752 | 0.785 | 1.9 |
+| LSA (latent semantic) | 0.652 | **0.860** | 0.890 | 0.744 | 0.776 | 9.2 |
+| Dense (bge-small) | 0.507 | 0.735 | 0.812 | 0.614 | 0.656 | 13.0 |
+| OwnRAG default: BM25 + LSA (RRF) | **0.693** | **0.860** | **0.905** | **0.772** | **0.801** | 11.8 |
+| BM25 + Dense (RRF) | 0.610 | 0.820 | 0.877 | 0.704 | 0.741 | 15.9 |
+| BM25 + LSA + Dense (RRF) | 0.640 | 0.853 | 0.900 | 0.731 | 0.769 | 25.1 |
+
+Hit@k: share of queries with a correct paper in the top k. Recall@10: share of all correct papers in
+the top 10. MRR: mean of 1/rank of the first correct paper. nDCG@10: rank-discounted gain.
+Fusion weights were fixed in advance, not tuned on these queries.
+
+**Key finding:** fusing our own BM25 + LSA indexes is the best configuration on both benchmarks. On the hard benchmark our LSA, trained only on our corpus, clearly beats the general pretrained neural encoder (bge-small), and adding the neural encoder to the fusion lowers accuracy. Domain-specific retrieval wins on specialised research text, so the app uses BM25 + LSA by default (all configurations stay selectable).
+
+![OwnRAG evaluation](eval/results_chart.png)
+
+Full table: [eval/RESULTS.md](eval/RESULTS.md) · chart: [eval/results_chart.png](eval/results_chart.png) ·
+per-question ranks: `eval/results.json`. Unit tests check our BM25 against the reference formula and our SVD
+against numpy: `python test_ownrag.py`.
+
+### 10.4 In the app
+- **📚 Research Library** (sidebar page): ask questions across the whole corpus; answers cite `[n]` evidence
+  chunks with paper, page and section; shows a retrieval trace (per-retriever ranks, BM25 term contributions).
+- **🧪 RAG Lab** (sidebar page): architecture diagram, dataset card, evaluation results and a live side-by-side
+  comparison of BM25 / LSA / Dense / Hybrid.
+- **Literature Discovery tab**: for an uploaded paper, OwnRAG finds the most related papers in our library.
+
+---
+
+## 11. Scope Breakdown: Midterm vs. End-Term
 
 ### ✅ Completed for Midterm Evaluation
 - [x] Single-file and PDF upload ingestion pipeline (`pypdf`)
@@ -199,7 +290,15 @@ This is the flow used for the midterm project evaluation, and it's a good way to
 - [x] Live visible agent activity logs in the UI
 - [x] Built-in benchmark paper (`sample_lora_paper.pdf`) for reproducible testing
 
-### 🔮 Planned for End-Term Phase
+### ✅ Completed for End-Term Evaluation
+- [x] Own dataset: curated, verified and chunked AI Research Library (see `DATASET.md`)
+- [x] OwnRAG engine built from scratch: BM25, LSA (own SVD), dense index, RRF fusion, MMR
+- [x] Cross-paper question answering with numbered page-level citations (Research Library page)
+- [x] Hand-labelled retrieval evaluation set and ablation study (`eval/`)
+- [x] Library-based literature discovery for uploaded papers
+- [x] Unit tests for all retrieval components (`test_ownrag.py`)
+
+### 🔮 Future Work
 - [ ] Multi-paper cross-comparison and synthesis matrix
 - [ ] Cross-paper contradiction detection and research gap graph
 - [ ] Citation graph construction and citation verification audits
@@ -209,12 +308,18 @@ This is the flow used for the midterm project evaluation, and it's a good way to
 
 ---
 
-## 11. Repository Contents
+## 12. Repository Contents
 
 | Path | What it is |
 | :--- | :--- |
 | `research_assistant.py` | The Streamlit app and all agents (run this) |
-| `test_pipeline.py` | End-to-end pipeline checks |
+| `pages/` | Research Library and RAG Lab pages |
+| `ownrag/` | Our own RAG engine (see section 10) |
+| `scripts/` | Dataset builder, index builder, evaluation, dataset-card generator |
+| `data/corpus/`, `data/index/` | Our dataset (papers + chunks) and the built indexes |
+| `eval/` | Evaluation questions, results table, chart |
+| `DATASET.md` | Dataset card |
+| `test_pipeline.py`, `test_ownrag.py` | End-to-end pipeline checks; OwnRAG unit tests |
 | `requirements.txt` | Python dependencies |
 | `sample_lora_paper.pdf` | Built-in demo paper (LoRA) |
 | `report.tex`, `main.tex`, `references.bib`, `IEEEtran.cls`, `report_overleaf.zip` | Project report in IEEE format (LaTeX) |
