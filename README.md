@@ -302,6 +302,26 @@ Answerability gate alone refuses 67% of off-topic test questions and 0% of all 8
   comparison of BM25 / LSA / Dense / Hybrid.
 - **Literature Discovery tab**: for an uploaded paper, OwnRAG finds the most related papers in our library.
 
+### 10.6 The web app: "The Living Library" (React + FastAPI)
+A second, fully animated front end for the same engine, in `web/` (React + Vite, GSAP ScrollTrigger, Lenis,
+Motion, React Bits) talking to `api/server.py` (FastAPI). It has a scroll-driven story of the pipeline
+(read, chunk, index, fuse, answer) built from real retrieval output; Ask the Library with clickable citations
+and refusal stamps; the evaluation with live retriever comparison; "Bring your own paper" (multi-agent analysis
+plus a per-paper OwnRAG index with a page-cited brief and Q&A); and a browsable shelf of all 117 papers.
+Phones get static layouts, and `prefers-reduced-motion` turns the animation off.
+
+Run locally (two terminals, from the repository root):
+```bash
+pip install -r requirements-api.txt
+uvicorn api.server:app --port 8000          # API on :8000
+cd web && npm install && npm run dev        # site on http://localhost:5173 (proxies /api to :8000)
+```
+Optional LLM (server-side only, never sent to the browser): set `LLM_API_KEY` (e.g. a Groq key), and
+optionally `LLM_BASE_URL` / `LLM_MODEL`. Without a key, answers are extractive and still cited.
+
+Single-container deploy (e.g. a Hugging Face Space with SDK "Docker"): the `Dockerfile` builds the site and
+serves it together with the API on port 7860. Add `LLM_API_KEY` as a secret in the Space settings.
+
 ---
 
 ## 11. Scope Breakdown: Midterm vs. End-Term
@@ -341,6 +361,9 @@ Answerability gate alone refuses 67% of off-topic test questions and 0% of all 8
 | :--- | :--- |
 | `research_assistant.py` | The Streamlit app and all agents (run this) |
 | `pages/` | Research Library and RAG Lab pages |
+| `api/server.py` | FastAPI backend for the web app (ask, compare, eval, analyse, paper Q&A) |
+| `web/` | The animated React web app ("The Living Library") |
+| `Dockerfile`, `requirements-api.txt` | One-container deploy of the web app + API |
 | `ownrag/` | Our own RAG engine (see section 10) |
 | `scripts/` | Dataset builder, index builder, evaluation, dataset-card generator |
 | `data/corpus/`, `data/index/` | Our dataset (papers + chunks) and the built indexes |

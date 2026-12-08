@@ -12,7 +12,6 @@ Architecture:
 - External Literature Discovery Agent (Preserved for End-Term Preview)
 """
 import sys, os, subprocess, importlib.util, io, re, json, time, uuid, datetime
-from concurrent.futures import ThreadPoolExecutor
 
 # ============================ 1. AUTO-INSTALLER =====================================
 REQUIRED = {
@@ -91,6 +90,8 @@ def clean_text(text: str) -> str:
 
 def chat(system: str, user: str, temperature: float = 0.2, retries: int = 3) -> str:
     """Unified LLM caller supporting OpenAI, Groq, NVIDIA NIM, and Ollama."""
+    if not CFG.get("api_key"):
+        return "[LLM_ERROR: no API key configured]"     # offline: don't make doomed network calls
     from openai import OpenAI
     client = OpenAI(base_url=CFG["base_url"], api_key=CFG["api_key"] or "none", timeout=35)
     last_err = None
@@ -219,17 +220,21 @@ class VectorStore:
             except Exception:
                 self.col = None
 
-        # 2. TF-IDF + Cosine Similarity Fallback
-        from sklearn.feature_extraction.text import TfidfVectorizer
-        from sklearn.metrics.pairwise import cosine_similarity
-        import numpy as np
-
+        # 2. Fallback: TF-IDF cosine (scikit-learn) if installed, else our own OwnRAG BM25 (numpy only),
+        #    so the agents also work on a lean server without chromadb / scikit-learn.
         if self.vec is None:
-            self.vec = TfidfVectorizer(stop_words="english", max_features=10000)
-            self.mat = self.vec.fit_transform(self.chunks)
-
-        q_vec = self.vec.transform([q])
-        sims = cosine_similarity(q_vec, self.mat)[0]
+            try:
+                from sklearn.feature_extraction.text import TfidfVectorizer
+                self.vec = TfidfVectorizer(stop_words="english", max_features=10000)
+                self.mat = self.vec.fit_transform(self.chunks)
+            except ImportError:
+                from ownrag.bm25 import BM25Index
+                self.vec, self.mat = "bm25", BM25Index().fit(self.chunks)
+        if self.vec == "bm25":
+            sims = self.mat.scores(q)
+        else:
+            from sklearn.metrics.pairwise import cosine_similarity
+            sims = cosine_similarity(self.vec.transform([q]), self.mat)[0]
 
         # Apply section filter if provided
         indices = list(range(len(self.chunks)))
@@ -348,7 +353,18 @@ class DocumentProcessingAgent:
     def _extract_metadata(self, first_page_text: str, filename: str, log=None):
         # Heuristic fallbacks first
         lines = [line.strip() for line in first_page_text.split("\n") if len(line.strip()) > 3]
+        # skip page furniture that often precedes the real title: arXiv stamps, venue banners
+        furniture = re.compile(r"(?i)^(arxiv:\s*\d|preprint|under review|published (?:as|in)|accepted (?:at|to)|proceedings of"
+                               r"|workshop|journal of|transactions on|submitted \d)"
+                               r"|\[(?:cs|stat|math|eess|q-bio)\.[A-Z]{2}\]"
+                               r"|^(?:ACL|EMNLP|NAACL|EACL|COLING|NeurIPS|NIPS|ICML|ICLR|AAAI|IJCAI|CVPR|TMLR)\b.{0,30}\d{4}.{0,25}$"
+                               r"|hereby grants|proper attribution|solely for use|scholarly works|copyright|©")
+        lines = [ln for ln in lines if not furniture.search(ln)] or lines
         title_candidate = lines[0] if lines else filename.replace(".pdf", "")
+        if len(lines) > 1 and title_candidate.endswith("-"):     # word hyphenated across lines: 'LAN-' + 'GUAGE MODELS'
+            title_candidate = title_candidate[:-1] + lines[1]
+        elif len(lines) > 1 and title_candidate.endswith(":"):   # title broken after its colon
+            title_candidate = f"{title_candidate} {lines[1]}"
         if len(title_candidate) > 120 and len(lines) > 1:
             title_candidate = lines[0][:100]
         from ownrag.text import _SMALLCAPS_RE          # 'L OW-R ANK' (small-caps PDF artefact) -> 'LOW-RANK'
@@ -777,7 +793,7 @@ def generate_markdown_report(meta, summ, analysis, chat_history, live_logs, opti
         f"- **Authors:** {authors}",
         f"- **Publication Year:** {year}",
         f"- **Analyzed Length:** {num_pages} Pages ({num_chunks} Semantic Chunks)",
-        f"- **Grounding Verification:** 100% Deterministic Chunk-to-Page Attribution\n"
+        "- **Grounding Verification:** 100% Deterministic Chunk-to-Page Attribution\n"
     ]
 
     if options.get("summary", True):
@@ -1601,7 +1617,6 @@ def main():
             st.session_state.orchestrator = orch
             st.session_state.live_logs = []
 
-            log_container = st.empty()
             with st.status("🤖 Multi-Agent Workflow Executing...", expanded=True) as status_box:
                 def streamlit_logger(msg):
                     st.session_state.live_logs.append(msg)

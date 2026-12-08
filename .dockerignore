@@ -1,0 +1,10 @@
+.git
+**/__pycache__
+**/node_modules
+web/dist
+data/raw_pdfs
+*.pptx
+report_overleaf.zip
+.env
+.streamlit/secrets.toml
+.paper_cache.json

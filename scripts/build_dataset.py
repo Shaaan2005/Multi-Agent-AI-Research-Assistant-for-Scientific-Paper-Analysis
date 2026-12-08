@@ -10,7 +10,6 @@ Steps
 
 Run:  python scripts/build_dataset.py
 """
-import io
 import json
 import os
 import re
@@ -230,7 +229,7 @@ def resolve_metadata():
             print(f"    -> resolved to {cands[0]['id']}: {cands[0]['title'][:60]}")
             papers.append({**cands[0], "topic": topic})
         else:
-            print(f"    -> could not resolve, skipping")
+            print("    -> could not resolve, skipping")
     return papers
 
 

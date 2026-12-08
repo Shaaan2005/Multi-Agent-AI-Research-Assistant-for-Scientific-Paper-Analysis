@@ -235,7 +235,7 @@ def main():
     timed = [t for t in llm_seconds if t is not None]
     llm_avg = f"{sum(timed) / len(timed):.1f} s" if timed else "n/a (cached)"
     pct = lambda v: "–" if v is None else f"{v:.0%}"
-    md = [f"# OwnRAG answer-quality evaluation", "",
+    md = ["# OwnRAG answer-quality evaluation", "",
           f"Generator: `{args.model}` (local, via Ollama) vs our extractive (no-LLM) answerer. Run on {out['date']}.",
           f"In-domain: {L['in_domain']['n']} questions (24 sampled hand-written + 6 cross-paper). Off-topic test: "
           f"{len(off_test)} questions never used for calibration.", "",

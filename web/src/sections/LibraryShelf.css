@@ -1,0 +1,62 @@
+.shelf-ctrl { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; flex-wrap: wrap; margin-bottom: 30px; }
+.shelf-topics { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+.shelf-topics .chip { font-size: 14px; padding: 7px 12px; }
+.shelf-topics small { font-size: 10px; opacity: .6; }
+.dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+.shelf-search input { border: 1px solid var(--rule-2); background: var(--card); border-radius: 999px; padding: 10px 16px; outline: 0; font-size: 15px; width: 260px; max-width: 100%; }
+.shelf-search input:focus { border-color: var(--ink); }
+
+.shelf { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px; row-gap: 26px; padding: 0 6px; min-height: 290px; }
+.spine {
+  position: relative; border: 0; padding: 14px 0 10px; border-radius: 3px 3px 2px 2px; color: #f6efe2;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.28), rgba(255,255,255,.10) 18%, rgba(0,0,0,0) 40%, rgba(0,0,0,.22)),
+    var(--cloth);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.15), 0 2px 0 rgba(0,0,0,.25);
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease), filter .3s;
+}
+.spine::before, .spine::after { content: ''; position: absolute; left: 4px; right: 4px; height: 2px; background: rgba(247, 220, 111, .55); }
+.spine::before { top: 8px; }
+.spine::after { bottom: 30px; }
+.spine:hover, .spine:focus-visible { transform: translateY(-16px); box-shadow: 0 18px 24px -14px rgba(0,0,0,.6); z-index: 2; }
+.spine.is-open { transform: translateY(-26px) rotate(-3deg); box-shadow: 0 0 0 2px var(--accent), 0 22px 30px -14px rgba(0,0,0,.6); }
+.spine-title {
+  writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--serif-display); font-size: 15px; line-height: 1;
+  max-height: calc(100% - 40px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.spine-year { font-size: 9px; letter-spacing: 0; opacity: .8; }
+.shelf-board { height: 16px; margin-top: 0; border-radius: 3px; background: linear-gradient(#a58a63, #7d6545); box-shadow: 0 14px 20px -12px rgba(23,20,15,.6); }
+
+.shelf-hint { display: none; font-size: 10px; margin: 10px 0 0; }
+@media (max-width: 700px) { .shelf-hint { display: block; } }
+.book-veil {
+  position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; overflow-y: auto;
+  background: rgba(23, 20, 15, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); perspective: 1200px;
+}
+.book { width: min(880px, 100%); display: grid; grid-template-columns: 260px 1fr; overflow: hidden; perspective: 800px; transform-origin: top center; }
+.book-cover {
+  background: linear-gradient(90deg, rgba(0,0,0,.25), rgba(255,255,255,.08) 10%, transparent 30%), var(--cloth); color: #f6efe2;
+  padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 280px;
+}
+.book-cover .mono { font-size: 10px; opacity: .85; }
+.book-cover b { font-size: 30px; font-weight: 400; line-height: 1.05; }
+.book-body { padding: 26px 30px; display: grid; gap: 12px; align-content: start; }
+.book-body p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.book-body .mono.muted { font-size: 10px; text-transform: none; letter-spacing: .02em; }
+.book-meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 10px; }
+.book-meta span { border: 1px solid var(--rule); border-radius: 4px; padding: 3px 8px; }
+.book-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+
+@media (max-width: 700px) {
+  .book { grid-template-columns: 1fr; }
+  .book-cover { min-height: 0; }
+  .shelf {
+    flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; gap: 3px; padding-top: 34px; margin-top: -34px;
+    scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .shelf::-webkit-scrollbar { display: none; }
+  .spine { flex: none; scroll-snap-align: start; }
+  .spine-title { font-size: 13px; }
+  .shelf-search, .shelf-search input { width: 100%; }
+}
