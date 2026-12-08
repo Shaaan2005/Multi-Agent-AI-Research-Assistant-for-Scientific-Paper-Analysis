@@ -221,17 +221,21 @@ def _fix_text(t):
 class PaperIndex:
     """OwnRAG applied to one uploaded paper: our chunker + our BM25, with page provenance."""
 
-    def __init__(self, data: bytes, title: str):
-        from pypdf import PdfReader
-        import io
-        reader = PdfReader(io.BytesIO(data))
-        pages = [_fix_text(p.extract_text() or "") for p in reader.pages]
-        self.chunks = chunk_document(pages)
+    def __init__(self, data: bytes, title: str, chunks=None):
+        if chunks is None:
+            from pypdf import PdfReader
+            import io
+            reader = PdfReader(io.BytesIO(data))
+            pages = [_fix_text(p.extract_text() or "") for p in reader.pages]
+            chunks = chunk_document(pages)
+            self.n_pages = len(pages)
+        else:                                   # rebuilt from passages the browser kept (serverless hosts)
+            self.n_pages = max((c["page_end"] for c in chunks), default=0)
+        self.chunks = chunks
         if not self.chunks:
             raise ValueError("no extractable text (scanned PDF?)")
         self.bm25 = BM25Index().fit([f"{c['heading']} {c['text']}" for c in self.chunks])
         self.paper = {"title": title, "authors": ["This paper"], "year": ""}
-        self.n_pages = len(pages)
 
     def search(self, query, k=5):
         return [dict(self.chunks[i], text=_prose(self.chunks[i]["text"]), rank=r + 1, score=round(sc, 3), paper=self.paper)
@@ -321,17 +325,34 @@ async def analyze(file: UploadFile | None = File(None), demo: bool = Form(False)
     return {"session_id": sid, "metadata": meta, "summary": res["summary"], "analysis": res["analysis"],
             "brief": brief, "logs": logs, "seconds": round(time.perf_counter() - t0, 1),
             "generator": generator_info(), "sections": sections, "n_passages": len(index.chunks),
-            "related": [dict(paper_brief(h["paper"]), page=h["page_start"]) for h in related]}
+            "related": [dict(paper_brief(h["paper"]), page=h["page_start"]) for h in related],
+            # the browser keeps these so a follow-up question still works if this server instance is gone
+            "passages": [{k: c[k] for k in ("text", "page_start", "page_end", "section", "heading")} for c in index.chunks]}
+
+
+class Passage(BaseModel):
+    text: str = Field(..., max_length=20000)
+    page_start: int
+    page_end: int
+    section: str | None = Field("", max_length=1000)
+    heading: str | None = Field("", max_length=1000)
 
 
 class PaperAskIn(BaseModel):
     session_id: str
     question: str = Field(..., min_length=3, max_length=500)
+    title: str = Field("", max_length=500)
+    passages: list[Passage] | None = Field(None, max_length=3000)
 
 
 @app.post("/api/paper/ask")
 def paper_ask(body: PaperAskIn):
     item = SESSIONS.get(body.session_id)
+    if not item and body.passages:
+        index = PaperIndex(b"", body.title or "This paper", chunks=[p.model_dump() for p in body.passages])
+        item = {"orch": ra.ResearchOrchestrator(), "index": index, "t": time.time()}
+        _gc_sessions()
+        SESSIONS[body.session_id] = item
     if not item:
         raise HTTPException(404, "session expired: analyse the paper again")
     item["t"] = time.time()

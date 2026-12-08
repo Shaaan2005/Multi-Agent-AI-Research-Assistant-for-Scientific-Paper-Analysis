@@ -25,7 +25,7 @@ export const api = {
     else fd.append('demo', 'true')
     return req('/api/analyze', { method: 'POST', body: fd })
   },
-  paperAsk: (session_id, question) => req('/api/paper/ask', json({ session_id, question })),
+  paperAsk: (session_id, question, paper = {}) => req('/api/paper/ask', json({ session_id, question, ...paper })),
 }
 
 export const MODE_LABELS = {

@@ -320,7 +320,16 @@ Optional LLM (server-side only, never sent to the browser): set `LLM_API_KEY` (e
 optionally `LLM_BASE_URL` / `LLM_MODEL`. Without a key, answers are extractive and still cited.
 
 Single-container deploy (e.g. a Hugging Face Space with SDK "Docker"): the `Dockerfile` builds the site and
-serves it together with the API on port 7860. Add `LLM_API_KEY` as a secret in the Space settings.
+serves it together with the API on port 7860. Add `LLM_API_KEY` as a secret in the Space settings
+(Hugging Face now requires a PRO plan for Docker Spaces).
+
+**Live deployment (Vercel, Mumbai region): https://ownrag-research.vercel.app**. Redeploy with
+`python scripts/deploy_vercel.py` (needs Node and a logged-in Vercel CLI). It stages a clean copy with the lean
+`deploy/vercel/requirements.txt` and `deploy/vercel/vercel.json` (static site + FastAPI as a Python function).
+On Vercel, uploads are capped at 4 MB (request-body limit), dense retrieval is off (the `fastembed` encoder
+exceeds the function size limit; BM25 + LSA is the default anyway), and "Ask this paper" stays stateless-safe:
+the browser keeps the paper's passages and resends them if the serverless instance no longer has the session.
+Add `LLM_API_KEY` under Project → Settings → Environment Variables, never in the repo.
 
 ---
 

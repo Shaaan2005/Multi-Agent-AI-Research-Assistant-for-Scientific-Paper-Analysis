@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "cd web && npm ci",
+  "buildCommand": "cd web && VITE_MAX_UPLOAD_MB=4 npm run build",
+  "outputDirectory": "web/dist",
+  "functions": {
+    "api/server.py": {
+      "maxDuration": 60,
+      "includeFiles": "{data/**,eval/*.json,ownrag/**,research_assistant.py,sample_lora_paper.pdf}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/server"
+    }
+  ],
+  "regions": [
+    "bom1"
+  ]
+}

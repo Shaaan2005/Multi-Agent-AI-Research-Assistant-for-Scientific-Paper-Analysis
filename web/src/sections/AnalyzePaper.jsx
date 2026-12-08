@@ -6,6 +6,7 @@ import SplitText from '../components/reactbits/SplitText'
 import './AnalyzePaper.css'
 
 const EASE = [0.22, 1, 0.36, 1]
+const MAX_MB = Number(import.meta.env.VITE_MAX_UPLOAD_MB) || 25   // serverless hosts cap request bodies (Vercel: 4.5 MB)
 const STAGES = ['Uploading PDF', 'Document agent: parsing pages', 'Chunking into passages', 'Indexing with BM25', 'Summariser + analyst agents', 'Matching against our library']
 const PAPER_QS = ['What datasets were used?', 'What method does the paper propose?', 'What are the limitations?', 'How does it compare with the baselines?']
 const titleCase = (t) => (t && t === t.toUpperCase() ? t.toLowerCase().replace(/(^|[\s:(-])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\bLora\b/g, 'LoRA').replace(/ (Of|And|For|With|In|On|The|A|An|To|Via|By)(?= )/g, (m) => m.toLowerCase()) : t)
@@ -62,7 +63,7 @@ export default function AnalyzePaper() {
 
   const analyze = async (file) => {
     if (file && file.type && file.type !== 'application/pdf') { setErr('Please choose a PDF file.'); return }
-    if (file && file.size > 25 * 1024 * 1024) { setErr('That PDF is larger than 25 MB.'); return }
+    if (file && file.size > MAX_MB * 1024 * 1024) { setErr(`That PDF is larger than ${MAX_MB} MB.`); return }
     setErr(''); setBusy(true); setFileName(file ? file.name : 'sample_lora_paper.pdf')
     try {
       setRes(await api.analyze(file))
@@ -113,7 +114,7 @@ export default function AnalyzePaper() {
             ) : (
               <div className="drop-copy">
                 <b className="display">Upload your paper</b>
-                <span>Drag a PDF here, or use the button · up to 25 MB · nothing is stored</span>
+                <span>Drag a PDF here, or use the button · up to {MAX_MB} MB · nothing is stored</span>
                 <button type="button" className="btn accent drop-pick" onClick={(e) => { e.stopPropagation(); openPicker() }}>Choose a PDF <span className="arrow">↑</span></button>
               </div>
             )}
@@ -177,7 +178,7 @@ function Result({ res }) {
         ))}
       </div>
 
-      <PaperQA sid={res.session_id} />
+      <PaperQA sid={res.session_id} title={m.title} passages={res.passages} />
 
       {res.related?.length > 0 && (
         <div className="related">
@@ -198,7 +199,7 @@ function Result({ res }) {
   )
 }
 
-function PaperQA({ sid }) {
+function PaperQA({ sid, title, passages }) {
   const [q, setQ] = useState('')
   const [busy, setBusy] = useState(false)
   const [thread, setThread] = useState([])
@@ -208,7 +209,7 @@ function PaperQA({ sid }) {
     if (text.length < 3) return
     setBusy(true); setErr(''); setQ('')
     try {
-      const r = await api.paperAsk(sid, text)
+      const r = await api.paperAsk(sid, text, { title, passages })
       setThread((t) => [{ q: text, ...r }, ...t])
     } catch (e) { setErr(e.message) } finally { setBusy(false) }
   }
