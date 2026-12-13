@@ -1,0 +1,4026 @@
+{
+  "date": "2026-12-08",
+  "n_papers": 117,
+  "n_chunks": 6541,
+  "n_questions": 80,
+  "results": {
+    "bm25": {
+      "hit@1": 0.975,
+      "recall@1": 0.9563,
+      "hit@3": 1.0,
+      "recall@3": 1.0,
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "hit@10": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 0.9881,
+      "mrr": 0.9854,
+      "latency_ms": 0.9,
+      "label": "BM25 (lexical)"
+    },
+    "lsa": {
+      "hit@1": 0.9625,
+      "recall@1": 0.9437,
+      "hit@3": 1.0,
+      "recall@3": 0.9938,
+      "hit@5": 1.0,
+      "recall@5": 0.9938,
+      "hit@10": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 0.9822,
+      "mrr": 0.9792,
+      "latency_ms": 6.3,
+      "label": "LSA (latent semantic)"
+    },
+    "dense": {
+      "hit@1": 0.8875,
+      "recall@1": 0.8688,
+      "hit@3": 0.975,
+      "recall@3": 0.9625,
+      "hit@5": 0.9875,
+      "recall@5": 0.9812,
+      "hit@10": 0.9875,
+      "recall@10": 0.9875,
+      "ndcg@10": 0.9439,
+      "mrr": 0.9355,
+      "latency_ms": 6.8,
+      "label": "Dense (bge-small)"
+    },
+    "bm25+lsa": {
+      "hit@1": 0.9875,
+      "recall@1": 0.9688,
+      "hit@3": 1.0,
+      "recall@3": 1.0,
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "hit@10": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 0.9927,
+      "mrr": 0.9917,
+      "latency_ms": 11.6,
+      "label": "OwnRAG default: BM25 + LSA (RRF)"
+    },
+    "bm25+dense": {
+      "hit@1": 0.9875,
+      "recall@1": 0.9688,
+      "hit@3": 1.0,
+      "recall@3": 1.0,
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "hit@10": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 0.9927,
+      "mrr": 0.9917,
+      "latency_ms": 13.0,
+      "label": "BM25 + Dense (RRF)"
+    },
+    "hybrid": {
+      "hit@1": 0.975,
+      "recall@1": 0.9563,
+      "hit@3": 1.0,
+      "recall@3": 1.0,
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "hit@10": 1.0,
+      "recall@10": 1.0,
+      "ndcg@10": 0.9908,
+      "mrr": 0.9875,
+      "latency_ms": 22.3,
+      "label": "BM25 + LSA + Dense (RRF)"
+    }
+  },
+  "per_question_first_rank": {
+    "q01": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 2,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q02": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q03": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q04": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q05": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q06": {
+      "bm25": 2,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q07": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q08": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q09": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q10": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q11": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q12": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 4,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q13": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q14": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q15": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q16": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q17": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q18": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q19": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 11,
+      "bm25+lsa": 1,
+      "bm25+dense": 3,
+      "hybrid": 2
+    },
+    "q20": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q21": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q22": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q23": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q24": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q25": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q26": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q27": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q28": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q29": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 2,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q30": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q31": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q32": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 2,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q33": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q34": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q35": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q36": {
+      "bm25": 1,
+      "lsa": 3,
+      "dense": 2,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q37": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 2,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q38": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q39": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q40": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q41": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q42": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q43": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 2,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q44": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q45": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q46": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q47": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q48": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 2,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q49": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q50": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q51": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q52": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q53": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q54": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q55": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q56": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q57": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q58": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q59": {
+      "bm25": 1,
+      "lsa": 2,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q60": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q61": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q62": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q63": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q64": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q65": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q66": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q67": {
+      "bm25": 1,
+      "lsa": 2,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q68": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q69": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q70": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q71": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q72": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q73": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q74": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q75": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q76": {
+      "bm25": 3,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 3,
+      "bm25+dense": 1,
+      "hybrid": 2
+    },
+    "q77": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q78": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q79": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    },
+    "q80": {
+      "bm25": 1,
+      "lsa": 1,
+      "dense": 1,
+      "bm25+lsa": 1,
+      "bm25+dense": 1,
+      "hybrid": 1
+    }
+  },
+  "mpa": {
+    "n_queries": 400,
+    "seed": 42,
+    "results": {
+      "bm25": {
+        "hit@1": 0.675,
+        "recall@1": 0.675,
+        "hit@3": 0.79,
+        "recall@3": 0.79,
+        "hit@5": 0.845,
+        "recall@5": 0.845,
+        "hit@10": 0.9025,
+        "recall@10": 0.9025,
+        "ndcg@10": 0.7854,
+        "mrr": 0.7517,
+        "latency_ms": 1.9,
+        "label": "BM25 (lexical)"
+      },
+      "lsa": {
+        "hit@1": 0.6525,
+        "recall@1": 0.6525,
+        "hit@3": 0.8175,
+        "recall@3": 0.8175,
+        "hit@5": 0.86,
+        "recall@5": 0.86,
+        "hit@10": 0.89,
+        "recall@10": 0.89,
+        "ndcg@10": 0.7761,
+        "mrr": 0.7436,
+        "latency_ms": 9.2,
+        "label": "LSA (latent semantic)"
+      },
+      "dense": {
+        "hit@1": 0.5075,
+        "recall@1": 0.5075,
+        "hit@3": 0.685,
+        "recall@3": 0.685,
+        "hit@5": 0.735,
+        "recall@5": 0.735,
+        "hit@10": 0.8125,
+        "recall@10": 0.8125,
+        "ndcg@10": 0.6565,
+        "mrr": 0.6144,
+        "latency_ms": 13.0,
+        "label": "Dense (bge-small)"
+      },
+      "bm25+lsa": {
+        "hit@1": 0.6925,
+        "recall@1": 0.6925,
+        "hit@3": 0.8225,
+        "recall@3": 0.8225,
+        "hit@5": 0.86,
+        "recall@5": 0.86,
+        "hit@10": 0.905,
+        "recall@10": 0.905,
+        "ndcg@10": 0.8013,
+        "mrr": 0.7718,
+        "latency_ms": 11.8,
+        "label": "OwnRAG default: BM25 + LSA (RRF)"
+      },
+      "bm25+dense": {
+        "hit@1": 0.61,
+        "recall@1": 0.61,
+        "hit@3": 0.7575,
+        "recall@3": 0.7575,
+        "hit@5": 0.82,
+        "recall@5": 0.82,
+        "hit@10": 0.8775,
+        "recall@10": 0.8775,
+        "ndcg@10": 0.7411,
+        "mrr": 0.7035,
+        "latency_ms": 15.9,
+        "label": "BM25 + Dense (RRF)"
+      },
+      "hybrid": {
+        "hit@1": 0.64,
+        "recall@1": 0.64,
+        "hit@3": 0.7825,
+        "recall@3": 0.7825,
+        "hit@5": 0.8525,
+        "recall@5": 0.8525,
+        "hit@10": 0.9,
+        "recall@10": 0.9,
+        "ndcg@10": 0.7689,
+        "mrr": 0.7314,
+        "latency_ms": 25.1,
+        "label": "BM25 + LSA + Dense (RRF)"
+      }
+    },
+    "per_query_first_rank": {
+      "mpa001": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa002": {
+        "bm25": 2,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa003": {
+        "bm25": 4,
+        "lsa": 2,
+        "dense": 79,
+        "bm25+lsa": 1,
+        "bm25+dense": 22,
+        "hybrid": 8
+      },
+      "mpa004": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 3,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa005": {
+        "bm25": 2,
+        "lsa": 2,
+        "dense": 5,
+        "bm25+lsa": 1,
+        "bm25+dense": 6,
+        "hybrid": 4
+      },
+      "mpa006": {
+        "bm25": 38,
+        "lsa": 12,
+        "dense": 50,
+        "bm25+lsa": 37,
+        "bm25+dense": 54,
+        "hybrid": 35
+      },
+      "mpa007": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa008": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa009": {
+        "bm25": 40,
+        "lsa": 38,
+        "dense": 64,
+        "bm25+lsa": 42,
+        "bm25+dense": 41,
+        "hybrid": 41
+      },
+      "mpa010": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa011": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa012": {
+        "bm25": 1,
+        "lsa": 2,
+        "dense": 14,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 1
+      },
+      "mpa013": {
+        "bm25": 1,
+        "lsa": 2,
+        "dense": 2,
+        "bm25+lsa": 2,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa014": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 1
+      },
+      "mpa015": {
+        "bm25": 17,
+        "lsa": 4,
+        "dense": 33,
+        "bm25+lsa": 10,
+        "bm25+dense": 38,
+        "hybrid": 19
+      },
+      "mpa016": {
+        "bm25": 29,
+        "lsa": 14,
+        "dense": 6,
+        "bm25+lsa": 25,
+        "bm25+dense": 9,
+        "hybrid": 13
+      },
+      "mpa017": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa018": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 2,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa019": {
+        "bm25": 3,
+        "lsa": 2,
+        "dense": 4,
+        "bm25+lsa": 2,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa020": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa021": {
+        "bm25": 1,
+        "lsa": 3,
+        "dense": 1,
+        "bm25+lsa": 3,
+        "bm25+dense": 3,
+        "hybrid": 3
+      },
+      "mpa022": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa023": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa024": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 9,
+        "bm25+lsa": 1,
+        "bm25+dense": 3,
+        "hybrid": 2
+      },
+      "mpa025": {
+        "bm25": 6,
+        "lsa": 2,
+        "dense": 7,
+        "bm25+lsa": 4,
+        "bm25+dense": 4,
+        "hybrid": 3
+      },
+      "mpa026": {
+        "bm25": 3,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa027": {
+        "bm25": null,
+        "lsa": 42,
+        "dense": null,
+        "bm25+lsa": 83,
+        "bm25+dense": null,
+        "hybrid": 90
+      },
+      "mpa028": {
+        "bm25": 12,
+        "lsa": 4,
+        "dense": 47,
+        "bm25+lsa": 10,
+        "bm25+dense": 26,
+        "hybrid": 20
+      },
+      "mpa029": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa030": {
+        "bm25": 24,
+        "lsa": 18,
+        "dense": null,
+        "bm25+lsa": 16,
+        "bm25+dense": 40,
+        "hybrid": 29
+      },
+      "mpa031": {
+        "bm25": 8,
+        "lsa": 2,
+        "dense": 4,
+        "bm25+lsa": 9,
+        "bm25+dense": 5,
+        "hybrid": 4
+      },
+      "mpa032": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 2
+      },
+      "mpa033": {
+        "bm25": 2,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa034": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 2
+      },
+      "mpa035": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa036": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa037": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa038": {
+        "bm25": 86,
+        "lsa": 85,
+        "dense": 24,
+        "bm25+lsa": 85,
+        "bm25+dense": 49,
+        "hybrid": 62
+      },
+      "mpa039": {
+        "bm25": 2,
+        "lsa": 2,
+        "dense": 1,
+        "bm25+lsa": 2,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa040": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa041": {
+        "bm25": 3,
+        "lsa": 26,
+        "dense": null,
+        "bm25+lsa": 8,
+        "bm25+dense": 22,
+        "hybrid": 17
+      },
+      "mpa042": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa043": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa044": {
+        "bm25": 1,
+        "lsa": 2,
+        "dense": 3,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa045": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa046": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa047": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa048": {
+        "bm25": 2,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 2,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa049": {
+        "bm25": 4,
+        "lsa": 2,
+        "dense": 22,
+        "bm25+lsa": 4,
+        "bm25+dense": 13,
+        "hybrid": 10
+      },
+      "mpa050": {
+        "bm25": 2,
+        "lsa": 1,
+        "dense": 5,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa051": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa052": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa053": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa054": {
+        "bm25": 2,
+        "lsa": 5,
+        "dense": 28,
+        "bm25+lsa": 2,
+        "bm25+dense": 9,
+        "hybrid": 8
+      },
+      "mpa055": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa056": {
+        "bm25": 21,
+        "lsa": 29,
+        "dense": 8,
+        "bm25+lsa": 22,
+        "bm25+dense": 21,
+        "hybrid": 28
+      },
+      "mpa057": {
+        "bm25": 5,
+        "lsa": 13,
+        "dense": 2,
+        "bm25+lsa": 8,
+        "bm25+dense": 2,
+        "hybrid": 3
+      },
+      "mpa058": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa059": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa060": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa061": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa062": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa063": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 73,
+        "bm25+lsa": 1,
+        "bm25+dense": 10,
+        "hybrid": 3
+      },
+      "mpa064": {
+        "bm25": 18,
+        "lsa": 43,
+        "dense": 25,
+        "bm25+lsa": 22,
+        "bm25+dense": 35,
+        "hybrid": 37
+      },
+      "mpa065": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa066": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa067": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa068": {
+        "bm25": 2,
+        "lsa": 1,
+        "dense": 24,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa069": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa070": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa071": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 3,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa072": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa073": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa074": {
+        "bm25": 7,
+        "lsa": 19,
+        "dense": 5,
+        "bm25+lsa": 13,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa075": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa076": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 4,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa077": {
+        "bm25": 66,
+        "lsa": 43,
+        "dense": 10,
+        "bm25+lsa": 51,
+        "bm25+dense": 19,
+        "hybrid": 23
+      },
+      "mpa078": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 3,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa079": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa080": {
+        "bm25": 5,
+        "lsa": 3,
+        "dense": 27,
+        "bm25+lsa": 2,
+        "bm25+dense": 8,
+        "hybrid": 5
+      },
+      "mpa081": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa082": {
+        "bm25": 1,
+        "lsa": 2,
+        "dense": 4,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa083": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa084": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa085": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa086": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 3,
+        "bm25+lsa": 1,
+        "bm25+dense": 3,
+        "hybrid": 3
+      },
+      "mpa087": {
+        "bm25": 2,
+        "lsa": 7,
+        "dense": 20,
+        "bm25+lsa": 2,
+        "bm25+dense": 7,
+        "hybrid": 4
+      },
+      "mpa088": {
+        "bm25": 4,
+        "lsa": 5,
+        "dense": 9,
+        "bm25+lsa": 4,
+        "bm25+dense": 3,
+        "hybrid": 4
+      },
+      "mpa089": {
+        "bm25": 7,
+        "lsa": 4,
+        "dense": 15,
+        "bm25+lsa": 8,
+        "bm25+dense": 7,
+        "hybrid": 4
+      },
+      "mpa090": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa091": {
+        "bm25": 32,
+        "lsa": 15,
+        "dense": 9,
+        "bm25+lsa": 26,
+        "bm25+dense": 9,
+        "hybrid": 13
+      },
+      "mpa092": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa093": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa094": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 4,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa095": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 5,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 1
+      },
+      "mpa096": {
+        "bm25": 2,
+        "lsa": 2,
+        "dense": 1,
+        "bm25+lsa": 2,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa097": {
+        "bm25": 6,
+        "lsa": 1,
+        "dense": 40,
+        "bm25+lsa": 6,
+        "bm25+dense": 14,
+        "hybrid": 8
+      },
+      "mpa098": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa099": {
+        "bm25": 1,
+        "lsa": 2,
+        "dense": 2,
+        "bm25+lsa": 2,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa100": {
+        "bm25": 2,
+        "lsa": 4,
+        "dense": 33,
+        "bm25+lsa": 2,
+        "bm25+dense": 4,
+        "hybrid": 2
+      },
+      "mpa101": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa102": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa103": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa104": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa105": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa106": {
+        "bm25": 7,
+        "lsa": 8,
+        "dense": 23,
+        "bm25+lsa": 7,
+        "bm25+dense": 10,
+        "hybrid": 9
+      },
+      "mpa107": {
+        "bm25": 4,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 2,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa108": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa109": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa110": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa111": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa112": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa113": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa114": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa115": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 17,
+        "bm25+lsa": 1,
+        "bm25+dense": 3,
+        "hybrid": 2
+      },
+      "mpa116": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa117": {
+        "bm25": 3,
+        "lsa": 3,
+        "dense": 1,
+        "bm25+lsa": 2,
+        "bm25+dense": 1,
+        "hybrid": 2
+      },
+      "mpa118": {
+        "bm25": 8,
+        "lsa": 4,
+        "dense": 1,
+        "bm25+lsa": 5,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa119": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa120": {
+        "bm25": 39,
+        "lsa": 7,
+        "dense": 1,
+        "bm25+lsa": 22,
+        "bm25+dense": 2,
+        "hybrid": 3
+      },
+      "mpa121": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa122": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 38,
+        "bm25+lsa": 1,
+        "bm25+dense": 13,
+        "hybrid": 4
+      },
+      "mpa123": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa124": {
+        "bm25": 3,
+        "lsa": 3,
+        "dense": 1,
+        "bm25+lsa": 2,
+        "bm25+dense": 3,
+        "hybrid": 2
+      },
+      "mpa125": {
+        "bm25": 1,
+        "lsa": 10,
+        "dense": 43,
+        "bm25+lsa": 4,
+        "bm25+dense": 6,
+        "hybrid": 6
+      },
+      "mpa126": {
+        "bm25": 3,
+        "lsa": 2,
+        "dense": 6,
+        "bm25+lsa": 2,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa127": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa128": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa129": {
+        "bm25": 1,
+        "lsa": 3,
+        "dense": 3,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa130": {
+        "bm25": 20,
+        "lsa": 1,
+        "dense": 3,
+        "bm25+lsa": 11,
+        "bm25+dense": 4,
+        "hybrid": 4
+      },
+      "mpa131": {
+        "bm25": 2,
+        "lsa": 1,
+        "dense": 49,
+        "bm25+lsa": 1,
+        "bm25+dense": 11,
+        "hybrid": 6
+      },
+      "mpa132": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa133": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa134": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 6,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 1
+      },
+      "mpa135": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 3,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa136": {
+        "bm25": 7,
+        "lsa": 4,
+        "dense": 3,
+        "bm25+lsa": 5,
+        "bm25+dense": 7,
+        "hybrid": 6
+      },
+      "mpa137": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa138": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa139": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa140": {
+        "bm25": 3,
+        "lsa": 4,
+        "dense": 9,
+        "bm25+lsa": 2,
+        "bm25+dense": 11,
+        "hybrid": 7
+      },
+      "mpa141": {
+        "bm25": null,
+        "lsa": null,
+        "dense": null,
+        "bm25+lsa": null,
+        "bm25+dense": null,
+        "hybrid": null
+      },
+      "mpa142": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa143": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa144": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa145": {
+        "bm25": 6,
+        "lsa": 2,
+        "dense": 4,
+        "bm25+lsa": 2,
+        "bm25+dense": 3,
+        "hybrid": 3
+      },
+      "mpa146": {
+        "bm25": 1,
+        "lsa": 3,
+        "dense": 5,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa147": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 18,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 1
+      },
+      "mpa148": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa149": {
+        "bm25": 1,
+        "lsa": 21,
+        "dense": 29,
+        "bm25+lsa": 14,
+        "bm25+dense": 9,
+        "hybrid": 14
+      },
+      "mpa150": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa151": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa152": {
+        "bm25": 1,
+        "lsa": 5,
+        "dense": 3,
+        "bm25+lsa": 2,
+        "bm25+dense": 1,
+        "hybrid": 2
+      },
+      "mpa153": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 11,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 1
+      },
+      "mpa154": {
+        "bm25": 23,
+        "lsa": 6,
+        "dense": 6,
+        "bm25+lsa": 5,
+        "bm25+dense": 3,
+        "hybrid": 1
+      },
+      "mpa155": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa156": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa157": {
+        "bm25": 1,
+        "lsa": 3,
+        "dense": 8,
+        "bm25+lsa": 1,
+        "bm25+dense": 5,
+        "hybrid": 4
+      },
+      "mpa158": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa159": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa160": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa161": {
+        "bm25": 66,
+        "lsa": 73,
+        "dense": 71,
+        "bm25+lsa": 74,
+        "bm25+dense": 83,
+        "hybrid": 84
+      },
+      "mpa162": {
+        "bm25": 8,
+        "lsa": 1,
+        "dense": 48,
+        "bm25+lsa": 2,
+        "bm25+dense": 13,
+        "hybrid": 12
+      },
+      "mpa163": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa164": {
+        "bm25": 44,
+        "lsa": 50,
+        "dense": 74,
+        "bm25+lsa": 49,
+        "bm25+dense": 62,
+        "hybrid": 64
+      },
+      "mpa165": {
+        "bm25": 2,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 2,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa166": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa167": {
+        "bm25": 2,
+        "lsa": 2,
+        "dense": 1,
+        "bm25+lsa": 2,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa168": {
+        "bm25": 4,
+        "lsa": 5,
+        "dense": 12,
+        "bm25+lsa": 4,
+        "bm25+dense": 17,
+        "hybrid": 16
+      },
+      "mpa169": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa170": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa171": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa172": {
+        "bm25": 14,
+        "lsa": 16,
+        "dense": 9,
+        "bm25+lsa": 12,
+        "bm25+dense": 3,
+        "hybrid": 5
+      },
+      "mpa173": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa174": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa175": {
+        "bm25": 2,
+        "lsa": 23,
+        "dense": 1,
+        "bm25+lsa": 3,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa176": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 9,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 1
+      },
+      "mpa177": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa178": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa179": {
+        "bm25": null,
+        "lsa": null,
+        "dense": 14,
+        "bm25+lsa": null,
+        "bm25+dense": 32,
+        "hybrid": 53
+      },
+      "mpa180": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa181": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa182": {
+        "bm25": 12,
+        "lsa": 19,
+        "dense": 14,
+        "bm25+lsa": 12,
+        "bm25+dense": 17,
+        "hybrid": 17
+      },
+      "mpa183": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa184": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa185": {
+        "bm25": 1,
+        "lsa": 3,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa186": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa187": {
+        "bm25": 4,
+        "lsa": 12,
+        "dense": 69,
+        "bm25+lsa": 8,
+        "bm25+dense": 19,
+        "hybrid": 16
+      },
+      "mpa188": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa189": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa190": {
+        "bm25": 3,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 1
+      },
+      "mpa191": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa192": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa193": {
+        "bm25": 2,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 3,
+        "hybrid": 1
+      },
+      "mpa194": {
+        "bm25": 2,
+        "lsa": 2,
+        "dense": 11,
+        "bm25+lsa": 1,
+        "bm25+dense": 5,
+        "hybrid": 3
+      },
+      "mpa195": {
+        "bm25": 26,
+        "lsa": null,
+        "dense": 20,
+        "bm25+lsa": 30,
+        "bm25+dense": 37,
+        "hybrid": 41
+      },
+      "mpa196": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa197": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa198": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa199": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa200": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 7,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa201": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa202": {
+        "bm25": 1,
+        "lsa": 2,
+        "dense": 3,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa203": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa204": {
+        "bm25": 1,
+        "lsa": 2,
+        "dense": 3,
+        "bm25+lsa": 2,
+        "bm25+dense": 1,
+        "hybrid": 2
+      },
+      "mpa205": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa206": {
+        "bm25": 32,
+        "lsa": 21,
+        "dense": 3,
+        "bm25+lsa": 24,
+        "bm25+dense": 4,
+        "hybrid": 5
+      },
+      "mpa207": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa208": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa209": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa210": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa211": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa212": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa213": {
+        "bm25": 1,
+        "lsa": 2,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa214": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa215": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa216": {
+        "bm25": 4,
+        "lsa": 1,
+        "dense": 11,
+        "bm25+lsa": 1,
+        "bm25+dense": 17,
+        "hybrid": 9
+      },
+      "mpa217": {
+        "bm25": 5,
+        "lsa": 26,
+        "dense": 1,
+        "bm25+lsa": 6,
+        "bm25+dense": 4,
+        "hybrid": 4
+      },
+      "mpa218": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 3,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa219": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 14,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa220": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa221": {
+        "bm25": 13,
+        "lsa": 35,
+        "dense": 45,
+        "bm25+lsa": 14,
+        "bm25+dense": 24,
+        "hybrid": 26
+      },
+      "mpa222": {
+        "bm25": 1,
+        "lsa": 3,
+        "dense": 1,
+        "bm25+lsa": 2,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa223": {
+        "bm25": 55,
+        "lsa": 16,
+        "dense": 17,
+        "bm25+lsa": 35,
+        "bm25+dense": 36,
+        "hybrid": 30
+      },
+      "mpa224": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa225": {
+        "bm25": 1,
+        "lsa": 2,
+        "dense": 20,
+        "bm25+lsa": 1,
+        "bm25+dense": 8,
+        "hybrid": 6
+      },
+      "mpa226": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa227": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa228": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa229": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa230": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa231": {
+        "bm25": 4,
+        "lsa": 5,
+        "dense": 12,
+        "bm25+lsa": 4,
+        "bm25+dense": 10,
+        "hybrid": 7
+      },
+      "mpa232": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa233": {
+        "bm25": 1,
+        "lsa": 2,
+        "dense": null,
+        "bm25+lsa": 1,
+        "bm25+dense": 11,
+        "hybrid": 5
+      },
+      "mpa234": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa235": {
+        "bm25": 8,
+        "lsa": 11,
+        "dense": 15,
+        "bm25+lsa": 4,
+        "bm25+dense": 22,
+        "hybrid": 9
+      },
+      "mpa236": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa237": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa238": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa239": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa240": {
+        "bm25": 10,
+        "lsa": 1,
+        "dense": 9,
+        "bm25+lsa": 2,
+        "bm25+dense": 3,
+        "hybrid": 1
+      },
+      "mpa241": {
+        "bm25": 36,
+        "lsa": 26,
+        "dense": 10,
+        "bm25+lsa": 39,
+        "bm25+dense": 13,
+        "hybrid": 19
+      },
+      "mpa242": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa243": {
+        "bm25": 3,
+        "lsa": 5,
+        "dense": 55,
+        "bm25+lsa": 2,
+        "bm25+dense": 10,
+        "hybrid": 5
+      },
+      "mpa244": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa245": {
+        "bm25": 2,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 2,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa246": {
+        "bm25": null,
+        "lsa": 74,
+        "dense": 5,
+        "bm25+lsa": 86,
+        "bm25+dense": 11,
+        "hybrid": 14
+      },
+      "mpa247": {
+        "bm25": 8,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 2,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa248": {
+        "bm25": 2,
+        "lsa": 2,
+        "dense": 20,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa249": {
+        "bm25": 1,
+        "lsa": 6,
+        "dense": 8,
+        "bm25+lsa": 3,
+        "bm25+dense": 3,
+        "hybrid": 3
+      },
+      "mpa250": {
+        "bm25": 2,
+        "lsa": 2,
+        "dense": 3,
+        "bm25+lsa": 2,
+        "bm25+dense": 4,
+        "hybrid": 4
+      },
+      "mpa251": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa252": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 4,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa253": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 7,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa254": {
+        "bm25": 20,
+        "lsa": 17,
+        "dense": 18,
+        "bm25+lsa": 23,
+        "bm25+dense": 16,
+        "hybrid": 17
+      },
+      "mpa255": {
+        "bm25": 1,
+        "lsa": 2,
+        "dense": 8,
+        "bm25+lsa": 1,
+        "bm25+dense": 7,
+        "hybrid": 5
+      },
+      "mpa256": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa257": {
+        "bm25": 3,
+        "lsa": 3,
+        "dense": 1,
+        "bm25+lsa": 3,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa258": {
+        "bm25": 2,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa259": {
+        "bm25": 5,
+        "lsa": 1,
+        "dense": 3,
+        "bm25+lsa": 2,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa260": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa261": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa262": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa263": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa264": {
+        "bm25": 2,
+        "lsa": 2,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 4,
+        "hybrid": 2
+      },
+      "mpa265": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa266": {
+        "bm25": 1,
+        "lsa": 4,
+        "dense": 3,
+        "bm25+lsa": 2,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa267": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 3,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa268": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa269": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa270": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa271": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa272": {
+        "bm25": 2,
+        "lsa": 3,
+        "dense": 12,
+        "bm25+lsa": 3,
+        "bm25+dense": 5,
+        "hybrid": 5
+      },
+      "mpa273": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa274": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 5,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa275": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa276": {
+        "bm25": 1,
+        "lsa": 2,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa277": {
+        "bm25": 10,
+        "lsa": 19,
+        "dense": 9,
+        "bm25+lsa": 16,
+        "bm25+dense": 4,
+        "hybrid": 4
+      },
+      "mpa278": {
+        "bm25": 1,
+        "lsa": 2,
+        "dense": 6,
+        "bm25+lsa": 2,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa279": {
+        "bm25": 7,
+        "lsa": 3,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa280": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa281": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa282": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa283": {
+        "bm25": 13,
+        "lsa": 9,
+        "dense": 39,
+        "bm25+lsa": 9,
+        "bm25+dense": 9,
+        "hybrid": 5
+      },
+      "mpa284": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa285": {
+        "bm25": 3,
+        "lsa": 2,
+        "dense": 4,
+        "bm25+lsa": 3,
+        "bm25+dense": 3,
+        "hybrid": 3
+      },
+      "mpa286": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa287": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa288": {
+        "bm25": 1,
+        "lsa": 2,
+        "dense": 2,
+        "bm25+lsa": 2,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa289": {
+        "bm25": 17,
+        "lsa": 12,
+        "dense": 27,
+        "bm25+lsa": 13,
+        "bm25+dense": 13,
+        "hybrid": 12
+      },
+      "mpa290": {
+        "bm25": 1,
+        "lsa": 2,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa291": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 10,
+        "bm25+lsa": 1,
+        "bm25+dense": 7,
+        "hybrid": 5
+      },
+      "mpa292": {
+        "bm25": 4,
+        "lsa": 2,
+        "dense": 1,
+        "bm25+lsa": 2,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa293": {
+        "bm25": 32,
+        "lsa": 19,
+        "dense": 7,
+        "bm25+lsa": 25,
+        "bm25+dense": 12,
+        "hybrid": 17
+      },
+      "mpa294": {
+        "bm25": 1,
+        "lsa": 2,
+        "dense": 3,
+        "bm25+lsa": 2,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa295": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 28,
+        "bm25+lsa": 1,
+        "bm25+dense": 4,
+        "hybrid": 1
+      },
+      "mpa296": {
+        "bm25": 4,
+        "lsa": 3,
+        "dense": 8,
+        "bm25+lsa": 1,
+        "bm25+dense": 3,
+        "hybrid": 2
+      },
+      "mpa297": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa298": {
+        "bm25": 4,
+        "lsa": 2,
+        "dense": 2,
+        "bm25+lsa": 3,
+        "bm25+dense": 4,
+        "hybrid": 4
+      },
+      "mpa299": {
+        "bm25": 7,
+        "lsa": 8,
+        "dense": 51,
+        "bm25+lsa": 7,
+        "bm25+dense": 22,
+        "hybrid": 9
+      },
+      "mpa300": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa301": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa302": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa303": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 50,
+        "bm25+lsa": 1,
+        "bm25+dense": 18,
+        "hybrid": 11
+      },
+      "mpa304": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa305": {
+        "bm25": 1,
+        "lsa": 2,
+        "dense": 4,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa306": {
+        "bm25": 4,
+        "lsa": 6,
+        "dense": 3,
+        "bm25+lsa": 5,
+        "bm25+dense": 1,
+        "hybrid": 3
+      },
+      "mpa307": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa308": {
+        "bm25": 7,
+        "lsa": 3,
+        "dense": 1,
+        "bm25+lsa": 5,
+        "bm25+dense": 3,
+        "hybrid": 3
+      },
+      "mpa309": {
+        "bm25": 1,
+        "lsa": 20,
+        "dense": 1,
+        "bm25+lsa": 6,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa310": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa311": {
+        "bm25": 6,
+        "lsa": 5,
+        "dense": 5,
+        "bm25+lsa": 6,
+        "bm25+dense": 5,
+        "hybrid": 5
+      },
+      "mpa312": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa313": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa314": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa315": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa316": {
+        "bm25": 1,
+        "lsa": 2,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa317": {
+        "bm25": 5,
+        "lsa": 19,
+        "dense": 21,
+        "bm25+lsa": 9,
+        "bm25+dense": 8,
+        "hybrid": 7
+      },
+      "mpa318": {
+        "bm25": 1,
+        "lsa": 2,
+        "dense": 4,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa319": {
+        "bm25": 4,
+        "lsa": 2,
+        "dense": 10,
+        "bm25+lsa": 2,
+        "bm25+dense": 4,
+        "hybrid": 3
+      },
+      "mpa320": {
+        "bm25": null,
+        "lsa": null,
+        "dense": null,
+        "bm25+lsa": null,
+        "bm25+dense": null,
+        "hybrid": null
+      },
+      "mpa321": {
+        "bm25": 4,
+        "lsa": 1,
+        "dense": 3,
+        "bm25+lsa": 2,
+        "bm25+dense": 3,
+        "hybrid": 1
+      },
+      "mpa322": {
+        "bm25": 2,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 2,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa323": {
+        "bm25": 1,
+        "lsa": 3,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa324": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa325": {
+        "bm25": 19,
+        "lsa": 3,
+        "dense": 1,
+        "bm25+lsa": 6,
+        "bm25+dense": 4,
+        "hybrid": 5
+      },
+      "mpa326": {
+        "bm25": 4,
+        "lsa": 3,
+        "dense": 1,
+        "bm25+lsa": 3,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa327": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa328": {
+        "bm25": 1,
+        "lsa": 3,
+        "dense": 32,
+        "bm25+lsa": 1,
+        "bm25+dense": 18,
+        "hybrid": 7
+      },
+      "mpa329": {
+        "bm25": 3,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 2,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa330": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 8,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa331": {
+        "bm25": 1,
+        "lsa": 3,
+        "dense": 60,
+        "bm25+lsa": 1,
+        "bm25+dense": 9,
+        "hybrid": 2
+      },
+      "mpa332": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa333": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa334": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa335": {
+        "bm25": 2,
+        "lsa": 4,
+        "dense": 21,
+        "bm25+lsa": 2,
+        "bm25+dense": 6,
+        "hybrid": 4
+      },
+      "mpa336": {
+        "bm25": 46,
+        "lsa": 47,
+        "dense": 81,
+        "bm25+lsa": 46,
+        "bm25+dense": 64,
+        "hybrid": 63
+      },
+      "mpa337": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa338": {
+        "bm25": 6,
+        "lsa": 3,
+        "dense": 4,
+        "bm25+lsa": 5,
+        "bm25+dense": 3,
+        "hybrid": 3
+      },
+      "mpa339": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 7,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa340": {
+        "bm25": 8,
+        "lsa": 3,
+        "dense": 2,
+        "bm25+lsa": 4,
+        "bm25+dense": 8,
+        "hybrid": 7
+      },
+      "mpa341": {
+        "bm25": 2,
+        "lsa": 3,
+        "dense": 4,
+        "bm25+lsa": 2,
+        "bm25+dense": 4,
+        "hybrid": 4
+      },
+      "mpa342": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa343": {
+        "bm25": 2,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa344": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa345": {
+        "bm25": 8,
+        "lsa": 32,
+        "dense": 1,
+        "bm25+lsa": 13,
+        "bm25+dense": 4,
+        "hybrid": 4
+      },
+      "mpa346": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa347": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa348": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa349": {
+        "bm25": 2,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa350": {
+        "bm25": 16,
+        "lsa": 24,
+        "dense": 35,
+        "bm25+lsa": 16,
+        "bm25+dense": 24,
+        "hybrid": 20
+      },
+      "mpa351": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa352": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa353": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa354": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa355": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa356": {
+        "bm25": 3,
+        "lsa": 1,
+        "dense": 3,
+        "bm25+lsa": 3,
+        "bm25+dense": 4,
+        "hybrid": 3
+      },
+      "mpa357": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa358": {
+        "bm25": 4,
+        "lsa": 14,
+        "dense": 14,
+        "bm25+lsa": 9,
+        "bm25+dense": 13,
+        "hybrid": 14
+      },
+      "mpa359": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa360": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa361": {
+        "bm25": 22,
+        "lsa": 6,
+        "dense": 26,
+        "bm25+lsa": 14,
+        "bm25+dense": 25,
+        "hybrid": 20
+      },
+      "mpa362": {
+        "bm25": 2,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa363": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa364": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 41,
+        "bm25+lsa": 1,
+        "bm25+dense": 4,
+        "hybrid": 2
+      },
+      "mpa365": {
+        "bm25": 1,
+        "lsa": 2,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 1
+      },
+      "mpa366": {
+        "bm25": 2,
+        "lsa": 3,
+        "dense": 47,
+        "bm25+lsa": 1,
+        "bm25+dense": 13,
+        "hybrid": 10
+      },
+      "mpa367": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 22,
+        "bm25+lsa": 1,
+        "bm25+dense": 5,
+        "hybrid": 1
+      },
+      "mpa368": {
+        "bm25": 2,
+        "lsa": 1,
+        "dense": 17,
+        "bm25+lsa": 2,
+        "bm25+dense": 5,
+        "hybrid": 4
+      },
+      "mpa369": {
+        "bm25": 41,
+        "lsa": 27,
+        "dense": 15,
+        "bm25+lsa": 52,
+        "bm25+dense": 29,
+        "hybrid": 39
+      },
+      "mpa370": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa371": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa372": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 1
+      },
+      "mpa373": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 3,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa374": {
+        "bm25": 68,
+        "lsa": 45,
+        "dense": 40,
+        "bm25+lsa": 70,
+        "bm25+dense": 75,
+        "hybrid": 68
+      },
+      "mpa375": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 3,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa376": {
+        "bm25": 1,
+        "lsa": 5,
+        "dense": null,
+        "bm25+lsa": 3,
+        "bm25+dense": 17,
+        "hybrid": 12
+      },
+      "mpa377": {
+        "bm25": 2,
+        "lsa": 2,
+        "dense": 12,
+        "bm25+lsa": 1,
+        "bm25+dense": 4,
+        "hybrid": 3
+      },
+      "mpa378": {
+        "bm25": 2,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa379": {
+        "bm25": 1,
+        "lsa": 6,
+        "dense": 25,
+        "bm25+lsa": 2,
+        "bm25+dense": 5,
+        "hybrid": 5
+      },
+      "mpa380": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 6,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 1
+      },
+      "mpa381": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 8,
+        "bm25+lsa": 1,
+        "bm25+dense": 3,
+        "hybrid": 2
+      },
+      "mpa382": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa383": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa384": {
+        "bm25": 7,
+        "lsa": 2,
+        "dense": 3,
+        "bm25+lsa": 1,
+        "bm25+dense": 3,
+        "hybrid": 1
+      },
+      "mpa385": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 6,
+        "bm25+lsa": 1,
+        "bm25+dense": 2,
+        "hybrid": 2
+      },
+      "mpa386": {
+        "bm25": 1,
+        "lsa": 2,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa387": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa388": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa389": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa390": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa391": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa392": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa393": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 2,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa394": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa395": {
+        "bm25": 7,
+        "lsa": 8,
+        "dense": 18,
+        "bm25+lsa": 7,
+        "bm25+dense": 8,
+        "hybrid": 7
+      },
+      "mpa396": {
+        "bm25": 4,
+        "lsa": 3,
+        "dense": 3,
+        "bm25+lsa": 4,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa397": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa398": {
+        "bm25": 41,
+        "lsa": 14,
+        "dense": 19,
+        "bm25+lsa": 31,
+        "bm25+dense": 22,
+        "hybrid": 22
+      },
+      "mpa399": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      },
+      "mpa400": {
+        "bm25": 1,
+        "lsa": 1,
+        "dense": 1,
+        "bm25+lsa": 1,
+        "bm25+dense": 1,
+        "hybrid": 1
+      }
+    }
+  }
+}

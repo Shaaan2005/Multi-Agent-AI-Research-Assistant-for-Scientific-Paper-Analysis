@@ -1,0 +1,41 @@
+{
+  "n_papers": 117,
+  "n_chunks": 6541,
+  "n_pages": 3221,
+  "n_words": 953798,
+  "avg_chunk_words": 145.8,
+  "years": [
+    2015,
+    2024
+  ],
+  "topics": {
+    "Foundation Models & Scaling": 23,
+    "Parameter-Efficient Fine-Tuning": 10,
+    "Retrieval & RAG": 32,
+    "Reasoning, Prompting & Agents": 17,
+    "Alignment & Instruction Tuning": 9,
+    "Hallucination & Evaluation": 6,
+    "Efficiency & Systems": 9,
+    "Scientific Document Understanding": 11
+  },
+  "sections": {
+    "Abstract": 117,
+    "Introduction": 749,
+    "Related Work": 565,
+    "Method": 1766,
+    "Body": 866,
+    "Results": 1078,
+    "Conclusion": 198,
+    "Experiments": 1056,
+    "Limitations": 146
+  },
+  "bm25_terms": 28944,
+  "lsa_vocab": 15378,
+  "lsa_components": 192,
+  "lsa_explained_variance": 0.3266,
+  "dense": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "dim": 384
+  },
+  "built": "2026-12-08"
+}
